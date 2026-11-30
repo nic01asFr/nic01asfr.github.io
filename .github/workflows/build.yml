@@ -1,0 +1,78 @@
+name: Build and deploy the hub
+
+# Rebuilds nic01asfr.github.io from the GitHub Pages projects of the owner:
+# daily, on every change to this repository, and by hand. No secret: the
+# workflow's own token only raises the GitHub API rate limit.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['.keepalive']
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test the renderers
+        run: node --test scripts/lib.test.mjs
+
+      - name: Build the hub
+        run: node scripts/build.mjs --out _site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  # GitHub disables scheduled workflows after 60 days without repository
+  # activity. A bot commit at most once a month keeps the daily rebuild alive.
+  keepalive:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit a keepalive when the last commit is older than 30 days
+        run: |
+          LAST=$(git log -1 --format=%ct)
+          NOW=$(date +%s)
+          if [ $(( (NOW - LAST) / 86400 )) -ge 30 ]; then
+            date -u +%Y-%m-%dT%H:%M:%SZ > .keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .keepalive
+            git commit -m "chore: keepalive [skip ci]"
+            git push
+          else
+            echo "last commit is recent, nothing to do"
+          fi

@@ -1,0 +1,21 @@
+{
+  "owner": "nic01asFr",
+  "host": "https://nic01asfr.github.io",
+  "title": "nic01asFr",
+  "tagline": "Outils pour agents IA, serveurs MCP et applications Grist",
+  "description": "Projets ouverts de nic01asFr : serveurs MCP, coordination d'agents, applications Grist, SIG et 3D. Chaque projet a son site ; cette page les réunit.",
+  "about": "Each project below is a site on this host. Where a project publishes its own llms.txt, sitemap or AI catalog, they are linked or merged here.",
+  "lang": "fr",
+  "include_forks": false,
+  "ai_train_default": true,
+  "repos": {
+    "KickStarteringAgentPlatform": {
+      "featured": true,
+      "ai_train": false
+    },
+    "Wikichat": {
+      "featured": true
+    }
+  },
+  "archive_after_days": 730
+}
