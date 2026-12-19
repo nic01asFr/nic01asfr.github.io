@@ -254,8 +254,8 @@ export const details = {
       en: 'anyone who wants an AI assistant to read an Android phone’s screen and act on it, with a relay they host themselves.',
     },
     comment: {
-      fr: ['Une application Android lit l’écran grâce au service d’accessibilité et peut le capturer.', 'Elle se connecte, en sortie, à un relais MCP auto-hébergé.', 'L’assistant appelle trois outils : lire l’interface, agir (toucher, glisser, saisir, lancer une application) et capturer l’écran.', 'Le téléphone s’apparie avec un code à usage unique.'],
-      en: ['An Android app reads the screen through the accessibility service and can capture it.', 'It connects outwards to an MCP self-hosted relay.', 'The assistant calls three tools: read the interface, act (tap, swipe, type, launch an app) and capture the screen.', 'The phone pairs with a single-use code.'],
+      fr: ['Une application Android lit l’écran grâce au service d’accessibilité et peut le capturer.', 'Elle se connecte, en sortie, à un relais MCP auto-hébergé.', 'L’assistant agit sur le téléphone avec trois outils : lire l’interface, agir (toucher, glisser, saisir, lancer une application) et capturer l’écran ; deux autres servent à l’appairage et à l’état de l’appareil.', 'Le téléphone s’apparie avec un code à usage unique.'],
+      en: ['An Android app reads the screen through the accessibility service and can capture it.', 'It connects outwards to an MCP self-hosted relay.', 'The assistant acts on the phone with three tools: read the interface, act (tap, swipe, type, launch an app) and capture the screen; two more handle pairing and device status.', 'The phone pairs with a single-use code.'],
     },
     usage: {
       fr: 'Déployer le relais (Dockerfile ou chart Helm pour SSPCloud/Onyxia), puis installer l’application avec l’installateur publié dans la release, saisir le code d’appairage et activer l’accessibilité. Le guide complet est dans CONTRIBUTING.md.',

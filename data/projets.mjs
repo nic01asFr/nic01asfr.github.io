@@ -290,7 +290,7 @@ export const projets = [
   // ───────────────────────── CATALOGUE SEUL ─────────────────────────
   {
     slug: 'qgisremotemcp', tech: ['qgis', 'mcp'], tech_seul: true, partie_de: 'atelier', famille: 'moteur', nom: 'QgisRemoteMCP', depot: 'nic01asFr/QgisRemoteMCP',
-    statut: 'publie', axe: 'atelier', licence: 'MIT', site: null,
+    statut: 'publie', axe: 'atelier', licence: 'MIT', site: 'https://nic01asfr.github.io/QgisRemoteMCP/',
     maj: '2026-12-19', featured: false, page: true, ai_train: true,
     topics: ['qgis', 'mcp', 'novnc', 'sig'],
     court: { fr: 'QGIS Desktop en serveur MCP — interface complète via noVNC, scripts PyQGIS, environ 730 algorithmes Processing, plus de 30 jeux de données nationaux.', en: 'QGIS Desktop as an MCP Server — Full GUI via noVNC, PyQGIS scripting, ~730 Processing algorithms, smart data pipeline with 30+ French national datasets.' },
@@ -332,7 +332,7 @@ export const projets = [
   },
   {
     slug: 'mcp-phone-use', tech: ['mcp'], tech_seul: true, partie_de: 'atelier', famille: 'mcp', nom: 'MCP-Phone-Use', depot: 'nic01asFr/MCP-Phone-Use',
-    statut: 'publie', axe: 'atelier', licence: 'MIT', site: null,
+    statut: 'publie', axe: 'atelier', licence: 'MIT', site: 'https://nic01asfr.github.io/MCP-Phone-Use/',
     maj: '2026-11-27', featured: false, page: true, ai_train: true,
     topics: ['mcp', 'android', 'accessibilite', 'sspcloud'],
     court: {
@@ -345,14 +345,14 @@ export const projets = [
     },
     points: {
       fr: [
-        "Trois outils : lire la hiérarchie d’accessibilité de l’application au premier plan, agir (toucher, glisser, saisir, touches système, lancer une application) et capturer l’écran.",
+        "Cinq outils MCP : trois pour le téléphone — lire la hiérarchie d’accessibilité de l’application au premier plan, agir (toucher, glisser, saisir, touches système, lancer une application), capturer l’écran — et deux pour l’appairage et l’état de l’appareil.",
         "Aucun ADB ni ordinateur local : le téléphone se connecte au relais, qui est hébergé par la personne.",
         "Un Dockerfile et un chart Helm pour SSPCloud/Onyxia sont fournis ; une release publie l’application et son installateur.",
         "Appairage par un code à usage unique valable 10 minutes ; la capture d’écran demande une confirmation système à chaque session, que l’assistant ne valide jamais lui-même.",
         "Un fichier SECURITY.md décrit le modèle de sécurité, les tests faits et les limites connues ; licence MIT.",
       ],
       en: [
-        "Three tools: read the accessibility tree of the foreground app, act (tap, swipe, type, system keys, launch an app) and capture the screen.",
+        "Five MCP tools: three for the phone — read the accessibility tree of the foreground app, act (tap, swipe, type, system keys, launch an app), capture the screen — and two for pairing and device status.",
         "No ADB and no local computer: the phone connects to the relay, which the person hosts.",
         "A Dockerfile and a Helm chart for SSPCloud/Onyxia are provided; a release ships the app and its installer.",
         "Pairing with a single-use code valid for 10 minutes; screen capture asks for a system confirmation each session, which the assistant never accepts by itself.",
@@ -375,7 +375,7 @@ export const projets = [
   },
   {
     slug: 'webtools', tech: ['mcp'], tech_seul: true, partie_de: 'atelier', famille: 'mcp', nom: 'webtools', depot: 'nic01asFr/webtools',
-    statut: 'publie', axe: 'atelier', licence: 'MIT', site: null,
+    statut: 'publie', axe: 'atelier', licence: 'MIT', site: 'https://nic01asfr.github.io/webtools/',
     maj: '2026-12-19', featured: false, page: true, ai_train: true,
     topics: ['web', 'extraction', 'recherche', 'mcp'],
     court: { fr: 'Service d’extraction de contenu web et de recherche sourcée : une API REST (FastAPI) et un serveur MCP qui l’appelle.', en: 'Web content extraction and sourced search service: a REST API (FastAPI) and an MCP server that calls it.' },
