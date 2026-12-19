@@ -212,15 +212,15 @@ export const details = {
       en: 'anyone who wants an AI assistant to run spatial analyses in a real QGIS while following the screen in the browser.',
     },
     comment: {
-      fr: ['Une instance QGIS Desktop complète tourne dans Docker.', 'Le serveur MCP expose 46 outils : charger des données, lancer des scripts et des algorithmes Processing, produire des cartes, exporter.', 'L’utilisateur suit la même instance dans son navigateur (noVNC).', 'Les tâches longues sont lancées puis suivies par identifiant.'],
-      en: ['A full QGIS Desktop instance runs in Docker.', 'The MCP server exposes 46 tools: load data, run scripts and Processing algorithms, produce maps, export.', 'The user follows the same instance in the browser (noVNC).', 'Long tasks are started, then followed by id.'],
+      fr: ['Une instance QGIS Desktop complète tourne dans Docker.', 'Le serveur MCP expose 51 outils : charger des données, lancer des scripts et des algorithmes Processing, produire des cartes, exporter.', 'L’utilisateur suit la même instance dans son navigateur (noVNC).', 'Les tâches longues sont lancées puis suivies par identifiant.'],
+      en: ['A full QGIS Desktop instance runs in Docker.', 'The MCP server exposes 51 tools: load data, run scripts and Processing algorithms, produce maps, export.', 'The user follows the same instance in the browser (noVNC).', 'Long tasks are started, then followed by id.'],
     },
     usage: {
       fr: 'Se lance avec docker compose après avoir copié le fichier d’exemple de configuration. Le serveur MCP écoute sur le port 8100 ; il se connecte depuis Claude Desktop, Claude Code ou tout client MCP en HTTP.',
       en: 'Starts with docker compose after copying the example configuration file. The MCP server listens on port 8100; it connects from Claude Desktop, Claude Code or any MCP client over HTTP.',
     },
     faq: [
-      { q: { fr: 'Combien d’outils MCP ?', en: 'How many MCP tools?' }, a: { fr: '46 outils, plus environ 730 algorithmes Processing accessibles.', en: '46 tools, plus about 730 Processing algorithms.' } },
+      { q: { fr: 'Combien d’outils MCP ?', en: 'How many MCP tools?' }, a: { fr: '51 outils, plus environ 730 algorithmes Processing accessibles.', en: '51 tools, plus about 730 Processing algorithms.' } },
       { q: { fr: 'Quel est son lien avec Qgis-sspcloud ?', en: 'How does it relate to Qgis-sspcloud?' }, a: { fr: 'Qgis-sspcloud l’utilise comme moteur QGIS.', en: 'Qgis-sspcloud uses it as its QGIS engine.' } },
       { q: { fr: 'Quelles données ?', en: 'Which data sources?' }, a: { fr: 'Des sources déclarées dans un fichier de configuration, centrées sur la France (IGN, BD TOPO).', en: 'Sources declared in a configuration file, centred on France (IGN, BD TOPO).' } },
       { q: { fr: 'Peut-il servir plusieurs utilisateurs ?', en: 'Can it serve several users?' }, a: { fr: 'Un mode multi-utilisateur existe, en bêta : il a été testé à deux utilisateurs.', en: 'A multi-user mode exists, in beta: it has been tested with two users.' } },
@@ -244,7 +244,7 @@ export const details = {
     faq: [
       { q: { fr: 'Combien de routes ?', en: 'How many routes?' }, a: { fr: 'Cinq : extraction, analyse d’image, recherche, recherche rapide et recherche approfondie.', en: 'Five: extraction, image analysis, search, quick research and deep research.' } },
       { q: { fr: 'Combien de temps prend une recherche ?', en: 'How long does a search take?' }, a: { fr: 'D’après le README : de 2 à 5 s pour une extraction, de 30 à 300 s pour une recherche approfondie.', en: 'According to the README: 2 to 5 s for an extraction, 30 to 300 s for a deep-research run.' } },
-      { q: { fr: 'Quelle licence ?', en: 'Which licence?' }, a: { fr: 'Le README annonce la licence MIT.', en: 'The README states the MIT licence.' } },
+      { q: { fr: 'Quelle licence ?', en: 'Which licence?' }, a: { fr: 'MIT.', en: 'MIT.' } },
     ],
   },
   'mcp-phone-use': {
@@ -265,7 +265,7 @@ export const details = {
       { q: { fr: 'Faut-il ADB ou un ordinateur local ?', en: 'Is ADB or a local computer needed?' }, a: { fr: 'Non : le téléphone se connecte directement au relais.', en: 'No: the phone connects straight to the relay.' } },
       { q: { fr: 'Fonctionne-t-il avec d’autres assistants que Claude ?', en: 'Does it work with assistants other than Claude?' }, a: { fr: 'Oui : il s’adresse à tout client MCP compatible.', en: 'Yes: it targets any compatible MCP client.' } },
       { q: { fr: 'Où sont décrites les limites de sécurité ?', en: 'Where are the security limits described?' }, a: { fr: 'Dans le fichier SECURITY.md du dépôt.', en: 'In the repository’s SECURITY.md file.' } },
-      { q: { fr: 'Quelle licence ?', en: 'Which licence?' }, a: { fr: 'Le README annonce la licence MIT.', en: 'The README states the MIT licence.' } },
+      { q: { fr: 'Quelle licence ?', en: 'Which licence?' }, a: { fr: 'MIT.', en: 'MIT.' } },
     ],
   },
 };

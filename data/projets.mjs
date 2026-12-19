@@ -291,7 +291,7 @@ export const projets = [
   {
     slug: 'qgisremotemcp', tech: ['qgis', 'mcp'], tech_seul: true, partie_de: 'atelier', famille: 'moteur', nom: 'QgisRemoteMCP', depot: 'nic01asFr/QgisRemoteMCP',
     statut: 'publie', axe: 'atelier', licence: 'MIT', site: null,
-    maj: '2026-10-03', featured: false, page: true, ai_train: true,
+    maj: '2026-12-19', featured: false, page: true, ai_train: true,
     topics: ['qgis', 'mcp', 'novnc', 'sig'],
     court: { fr: 'QGIS Desktop en serveur MCP — interface complète via noVNC, scripts PyQGIS, environ 730 algorithmes Processing, plus de 30 jeux de données nationaux.', en: 'QGIS Desktop as an MCP Server — Full GUI via noVNC, PyQGIS scripting, ~730 Processing algorithms, smart data pipeline with 30+ French national datasets.' },
     resume: {
@@ -300,16 +300,16 @@ export const projets = [
     },
     points: {
       fr: [
-        "46 outils MCP : chargement de données, exécution de scripts Python et d’algorithmes Processing, captures d’écran, tâches longues suivies par identifiant.",
+        "51 outils MCP : chargement de données, exécution de scripts Python et d’algorithmes Processing, captures d’écran, tâches longues suivies par identifiant.",
         "Exports vers PDF, carte web, QField, Grist, et des « recettes » réutilisables.",
-        "Environ 730 algorithmes Processing et 47 sources de données déclarées, centrées sur la France (IGN, BD TOPO).",
+        "Environ 730 algorithmes Processing et 54 sources de données déclarées, centrées sur la France (IGN, BD TOPO).",
         "Même instance visible dans le navigateur (noVNC), avec un flux MJPEG ; accès MCP, API REST et noVNC sur des ports distincts.",
         "Connexion depuis Claude Desktop, Claude Code ou tout client MCP en HTTP ; contrôle d’accès configurable ; licence MIT.",
       ],
       en: [
-        "46 MCP tools: data loading, running Python scripts and Processing algorithms, screenshots, long-running tasks tracked by id.",
+        "51 MCP tools: data loading, running Python scripts and Processing algorithms, screenshots, long-running tasks tracked by id.",
         "Exports to PDF, web map, QField and Grist, plus reusable “recipes”.",
-        "About 730 Processing algorithms and 47 declared data sources, centred on France (IGN, BD TOPO).",
+        "About 730 Processing algorithms and 54 declared data sources, centred on France (IGN, BD TOPO).",
         "The same instance is visible in the browser (noVNC), with an MJPEG stream; MCP, REST API and noVNC are on separate ports.",
         "Connects from Claude Desktop, Claude Code or any MCP client over HTTP; configurable access control; MIT licence.",
       ],
@@ -319,13 +319,13 @@ export const projets = [
         "Le rendu QGIS se fait sur le processeur ; le GPU ne sert qu’aux calculs.",
         "Le mode multi-utilisateur (conteneurs isolés) est en bêta : testé à deux utilisateurs, sessions gardées en mémoire, perdues au redémarrage.",
         "Le convertisseur de carte web vers Grist peut échouer sur des GeoJSON inhabituels.",
-        "Pas de tests automatisés pour l’instant ; SAGA n’est pas installé ; les sources de données sont centrées sur la France.",
+        "Les tests automatiques tournent sans QGIS avant chaque construction de l’image ; ceux qui demandent PyQGIS se lancent dans l’image. SAGA n’est pas installé ; les sources de données sont centrées sur la France.",
       ],
       en: [
         "QGIS rendering runs on the CPU; the GPU is only used for computation.",
         "Multi-user mode (isolated containers) is in beta: tested with two users, sessions are kept in memory and lost on restart.",
         "The web-map-to-Grist converter can fail on unusual GeoJSON.",
-        "No automated tests yet; SAGA is not installed; data sources are centred on France.",
+        "Automated tests run without QGIS before every image build; those that need PyQGIS run inside the image. SAGA is not installed; data sources are centred on France.",
       ],
     },
     relations: [{ type: 'consomme_par', cible: 'qgis-sspcloud' }],
@@ -349,14 +349,14 @@ export const projets = [
         "Aucun ADB ni ordinateur local : le téléphone se connecte au relais, qui est hébergé par la personne.",
         "Un Dockerfile et un chart Helm pour SSPCloud/Onyxia sont fournis ; une release publie l’application et son installateur.",
         "Appairage par un code à usage unique valable 10 minutes ; la capture d’écran demande une confirmation système à chaque session, que l’assistant ne valide jamais lui-même.",
-        "Un fichier SECURITY.md décrit le modèle de sécurité, les tests faits et les limites connues ; licence MIT annoncée.",
+        "Un fichier SECURITY.md décrit le modèle de sécurité, les tests faits et les limites connues ; licence MIT.",
       ],
       en: [
         "Three tools: read the accessibility tree of the foreground app, act (tap, swipe, type, system keys, launch an app) and capture the screen.",
         "No ADB and no local computer: the phone connects to the relay, which the person hosts.",
         "A Dockerfile and a Helm chart for SSPCloud/Onyxia are provided; a release ships the app and its installer.",
         "Pairing with a single-use code valid for 10 minutes; screen capture asks for a system confirmation each session, which the assistant never accepts by itself.",
-        "A SECURITY.md describes the security model, the tests done and the known limits; MIT licence stated.",
+        "A SECURITY.md describes the security model, the tests done and the known limits; MIT licence.",
       ],
     },
     limites: {
@@ -376,7 +376,7 @@ export const projets = [
   {
     slug: 'webtools', tech: ['mcp'], tech_seul: true, partie_de: 'atelier', famille: 'mcp', nom: 'webtools', depot: 'nic01asFr/webtools',
     statut: 'publie', axe: 'atelier', licence: 'MIT', site: null,
-    maj: '2026-11-14', featured: false, page: true, ai_train: true,
+    maj: '2026-12-19', featured: false, page: true, ai_train: true,
     topics: ['web', 'extraction', 'recherche', 'mcp'],
     court: { fr: 'Service d’extraction de contenu web et de recherche sourcée : une API REST (FastAPI) et un serveur MCP qui l’appelle.', en: 'Web content extraction and sourced search service: a REST API (FastAPI) and an MCP server that calls it.' },
     resume: {
@@ -389,14 +389,16 @@ export const projets = [
         "Recherche rapide : une réponse synthétique à une question factuelle, avec de 3 à 15 sources citées et un niveau de confiance.",
         "Recherche approfondie : un rapport structuré en sections avec bibliographie, de 10 à 50 sources, en flux ou en JSON.",
         "Stratégies de sources réglables : ouverte, prioritaire, exclusive, complémentaire, liste blanche, liste noire.",
-        "Le fournisseur de modèle de langage est configurable ; démarrage par docker compose ; licence MIT annoncée dans le README.",
+        "Un serveur MCP expose sept outils qui appellent l’API : extraction, recherche, analyse d’image, recherche rapide, recherche approfondie, et la recherche approfondie lancée en tâche de fond puis suivie.",
+        "Le fournisseur de modèle de langage est configurable ; démarrage par docker compose ; licence MIT.",
       ],
       en: [
         "Five endpoints: extraction (text, links, images, metadata, JavaScript pages), image analysis, search, quick research and deep research.",
         "Quick research: a concise answer to a factual question, with 3 to 15 cited sources and a confidence level.",
         "Deep research: a structured report with sections and bibliography, 10 to 50 sources, streamed or as JSON.",
         "Adjustable source strategies: open, priority, exclusive, complement, whitelist, blacklist.",
-        "The language-model provider is configurable; starts with docker compose; MIT licence stated in the README.",
+        "An MCP server exposes seven tools that call the API: extraction, search, image analysis, quick research, deep research, and deep research started in the background then followed.",
+        "The language-model provider is configurable; starts with docker compose; MIT licence.",
       ],
     },
     limites: {
