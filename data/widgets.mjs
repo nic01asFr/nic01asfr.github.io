@@ -1,0 +1,64 @@
+// Widgets Grist individualisés. Chaque widget a une ou plusieurs fonctions clés.
+// Seuls les faits déjà documentés dans la fiche Widgets-Grist sont repris ici.
+const CONTRATS = { fr: 'Les widgets du dépôt partagent des contrats communs : FormDef 1.0, Conditions 1.0, Kit Theme 0.1 et Scene Manifest 0.2.2.', en: 'The repository’s widgets share common contracts: FormDef 1.0, Conditions 1.0, Kit Theme 0.1 and Scene Manifest 0.2.2.' };
+const CADRE = { fr: 'Il fait partie de Widgets-Grist : un dépôt, une carte par widget, une page de présentation par widget.', en: 'It is part of Widgets-Grist: one repository, one card per widget, one presentation page per widget.' };
+export const WIDGETS = [
+  {
+    id: 'taskflow', vitrine: 'https://nic01asfr.github.io/Widgets-Grist/w/taskflow/', nom: 'TaskFlow', usage: { fr: 'Gestion de projet', en: 'Project management' },
+    titre: { fr: 'TaskFlow — kanban, Gantt et calendrier dans Grist', en: 'TaskFlow — kanban, Gantt and calendar in Grist' },
+    desc: { fr: 'TaskFlow, widget Grist : kanban, Gantt, calendrier et tableau de bord sur les tables d’un document Grist, pour organiser un projet ou des tâches.', en: 'TaskFlow, a Grist widget: kanban, Gantt, calendar and dashboard on the tables of a Grist document, to organise a project or tasks.' },
+    h1: { fr: 'Organiser |un projet |dans Grist.', en: 'Organise |a project |in Grist.' },
+    court: { fr: 'Kanban, Gantt, calendrier et tableau de bord sur les tables d’un document Grist.', en: 'Kanban, Gantt, calendar and dashboard on the tables of a Grist document.' },
+    lead: { fr: 'TaskFlow présente les tables d’un document Grist sous quatre formes : un kanban, un Gantt, un calendrier et un tableau de bord. On choisit la forme selon ce qu’on veut faire.', en: 'TaskFlow shows the tables of a Grist document in four forms: a kanban, a Gantt, a calendar and a dashboard. The form is chosen to fit the task.' },
+    fonctions: [
+      { g: 'grist', fr: 'Suivre des tâches par colonnes', en: 'Follow tasks in columns', r: { fr: 'La vue kanban de TaskFlow, sur les tables du document Grist.', en: 'TaskFlow’s kanban view, on the Grist document’s tables.' } },
+      { g: 'grist', fr: 'Planifier un projet dans le temps', en: 'Schedule a project over time', r: { fr: 'La vue Gantt de TaskFlow.', en: 'TaskFlow’s Gantt view.' } },
+      { g: 'grist', fr: 'Voir les échéances dans un calendrier', en: 'See deadlines in a calendar', r: { fr: 'La vue calendrier de TaskFlow.', en: 'TaskFlow’s calendar view.' } },
+      { g: 'grist', fr: 'Une vue d’ensemble du projet', en: 'An overview of the project', r: { fr: 'Le tableau de bord de TaskFlow.', en: 'TaskFlow’s dashboard.' } },
+    ],
+    faits: { fr: [CADRE.fr, CONTRATS.fr], en: [CADRE.en, CONTRATS.en] },
+  },
+  {
+    id: 'atlas', vitrine: 'https://nic01asfr.github.io/Widgets-Grist/w/atlas/', nom: 'Atlas', usage: { fr: 'Chaîne géo', en: 'Geo toolchain' },
+    titre: { fr: 'Atlas — carte 3D et récits interactifs dans Grist', en: 'Atlas — 3D map and interactive stories in Grist' },
+    desc: { fr: 'Atlas, widget Grist : cartographie 3D (MapLibre, Three.js) et récits interactifs, pilotés par un manifeste de scène.', en: 'Atlas, a Grist widget: 3D mapping (MapLibre, Three.js) and interactive stories, driven by a scene manifest.' },
+    h1: { fr: 'Une carte 3D |et des récits |dans Grist.', en: 'A 3D map |and stories |in Grist.' },
+    court: { fr: 'Cartographie 3D (MapLibre, Three.js) et récits interactifs, pilotés par un manifeste de scène.', en: '3D mapping (MapLibre, Three.js) and interactive stories, driven by a scene manifest.' },
+    lead: { fr: 'Atlas affiche des données géographiques en trois dimensions et sert à raconter avec une carte. Une scène se décrit par un manifeste.', en: 'Atlas displays geographic data in three dimensions and is used to tell a story with a map. A scene is described by a manifest.' },
+    fonctions: [
+      { g: 'cartes', fr: 'Afficher des données sur une carte 3D', en: 'Show data on a 3D map', r: { fr: 'La cartographie 3D d’Atlas, avec MapLibre et Three.js.', en: 'Atlas’s 3D mapping, with MapLibre and Three.js.' } },
+      { g: 'cartes', fr: 'Raconter avec une carte', en: 'Tell a story with a map', r: { fr: 'Les récits interactifs d’Atlas, pilotés par un manifeste de scène (Scene Manifest 0.2.2).', en: 'Atlas’s interactive stories, driven by a scene manifest (Scene Manifest 0.2.2).' } },
+    ],
+    faits: { fr: [CADRE.fr, CONTRATS.fr], en: [CADRE.en, CONTRATS.en] },
+  },
+  {
+    id: 'qgis2grist', vitrine: 'https://nic01asfr.github.io/Widgets-Grist/w/qgis2grist/', nom: 'qgis2grist', usage: { fr: 'Chaîne géo', en: 'Geo toolchain' },
+    titre: { fr: 'qgis2grist — échanger des données entre QGIS et Grist', en: 'qgis2grist — exchange data between QGIS and Grist' },
+    desc: { fr: 'qgis2grist, widget Grist : échange de données entre QGIS et Grist, en versions 1 et 2 (février 2026).', en: 'qgis2grist, a Grist widget: data exchange between QGIS and Grist, in versions 1 and 2 (February 2026).' },
+    h1: { fr: 'Relier |QGIS |et Grist.', en: 'Link |QGIS |and Grist.' },
+    court: { fr: 'Échange de données entre QGIS et Grist (versions 1 et 2, février 2026).', en: 'Data exchange between QGIS and Grist (versions 1 and 2, February 2026).' },
+    lead: { fr: 'qgis2grist fait circuler des données entre QGIS et un document Grist. C’est le maillon de la chaîne géo qui relie le SIG à Grist.', en: 'qgis2grist moves data between QGIS and a Grist document. It is the link of the geo toolchain that connects the GIS to Grist.' },
+    fonctions: [
+      { g: 'cartes', fr: 'Échanger des données entre QGIS et Grist', en: 'Exchange data between QGIS and Grist', r: { fr: 'qgis2grist, en versions 1 et 2 (février 2026).', en: 'qgis2grist, in versions 1 and 2 (February 2026).' } },
+    ],
+    faits: { fr: [CADRE.fr, CONTRATS.fr], en: [CADRE.en, CONTRATS.en] },
+  },
+  {
+    id: 'form-builder', vitrine: 'https://nic01asfr.github.io/Widgets-Grist/w/grist_forms/', nom: 'Form Builder', usage: { fr: 'Formulaires', en: 'Forms' },
+    titre: { fr: 'Form Builder — des formulaires reliés aux colonnes de Grist', en: 'Form Builder — forms linked to Grist columns' },
+    desc: { fr: 'Form Builder, widget Grist : composer, mettre en ligne et dépouiller un formulaire dans le même document, chaque question visant une colonne de la table.', en: 'Form Builder, a Grist widget: compose, publish and analyse a form in the same document, each question targeting a column of the table.' },
+    h1: { fr: 'Un formulaire |qui écrit |dans les colonnes.', en: 'A form |that writes |into the columns.' },
+    court: { fr: 'Composer, mettre en ligne et dépouiller un formulaire dans le même document Grist.', en: 'Compose, publish and analyse a form in the same Grist document.' },
+    lead: { fr: 'Un formulaire n’est pas une boîte aux lettres : ce qui est répondu atterrit dans les colonnes de la table, à la seconde près. Composer, mettre en ligne et dépouiller se font dans le même document — et la synthèse relit les réponses avec la définition qui les a produites.', en: 'A form is not a letterbox: what is answered lands in the table’s columns, to the second. Composing, publishing and analysing happen in the same document — and the summary rereads the answers with the definition that produced them.' },
+    fonctions: [
+      { g: 'grist', fr: 'Lié aux colonnes', en: 'Linked to the columns', r: { fr: 'Chaque question vise une colonne de la table : il n’y a pas de base intermédiaire, rien à recopier, rien à exporter.', en: 'Each question targets a column of the table: no intermediate database, nothing to copy, nothing to export.' } },
+      { g: 'grist', fr: 'Un parcours, pas une liste', en: 'A path, not a list', r: { fr: 'Les questions se regroupent en étapes, une étape entière peut être épargnée à qui n’est pas concerné, et l’avancement reste sous les yeux.', en: 'Questions are grouped into steps, a whole step can be skipped for those it does not concern, and progress stays in view.' } },
+      { g: 'cartes', fr: 'Un lieu sur une carte', en: 'A place on a map', r: { fr: 'Un point se pose au doigt, un trajet ou un contour se trace sommet par sommet. Fonds IGN, et chaque sommet posé est enregistré.', en: 'A point is placed with a finger, a route or an outline is drawn vertex by vertex. IGN base maps, and every vertex placed is saved.' } },
+      { g: 'grist', fr: 'Une adresse qui existe', en: 'An address that exists', r: { fr: 'La personne choisit dans la liste de la Base adresse nationale : l’adresse complète, le code postal, la commune et les coordonnées s’écrivent dans les colonnes.', en: 'The person picks from the national address database (Base adresse nationale): the full address, postcode, municipality and coordinates are written into the columns.' } },
+      { g: 'grist', fr: 'Des formats contrôlés', en: 'Checked formats', r: { fr: 'IBAN, SIRET, code postal, téléphone : un calcul, jamais un service tiers, refait côté Grist pour un envoi hors de Grist.', en: 'IBAN, SIRET, postcode, phone: a calculation, never a third-party service, redone on the Grist side for a submission from outside Grist.' } },
+      { g: 'grist', fr: 'Mise en ligne qui fige', en: 'Publishing that freezes', r: { fr: 'La version publiée reste stable pendant que l’édition continue à côté. Le formulaire vit dans le document, avec ses droits.', en: 'The published version stays stable while editing continues alongside. The form lives in the document, with its access rules.' } },
+      { g: 'grist', fr: 'Une synthèse qui a du sens', en: 'A summary that makes sense', r: { fr: 'Une table de réponses ne se lit pas seule : une échelle y écrit « 4 », un classement est éclaté en trois colonnes. La synthèse remet ce que la définition sait.', en: 'A table of answers does not read on its own: a scale writes “4”, a ranking is split into three columns. The summary puts back what the definition knows.' } },
+    ],
+    faits: { fr: [CADRE.fr, CONTRATS.fr], en: [CADRE.en, CONTRATS.en] },
+  },
+];

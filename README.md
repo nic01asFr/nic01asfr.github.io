@@ -1,47 +1,58 @@
 # nic01asfr.github.io
 
-The hub of every GitHub Pages site of `nic01asFr`. It is rebuilt every day from the repositories themselves, so a new project appears without anyone editing a list.
+Ce qui est construit, pourquoi et comment : un assistant IA complet sur une infrastructure publique, et des applications métier bâties sur Grist.
 
-**What it publishes at the host root** (where crawlers and agents look first): the showcase page, `llms.txt` and `llms-full.txt`, `api/index.json`, `sitemap.xml`, `robots.txt`, `.well-known/ai-catalog.json`, with structured data (JSON-LD) and the usual SEO tags.
+[Site](https://nic01asfr.github.io/) · [English](README.en.md) · [llms.txt](https://nic01asfr.github.io/llms.txt) · [api/reseau.json](https://nic01asfr.github.io/api/reseau.json)
 
-## The principle
+## Ce que c'est
 
-A repository is a project of the hub when it has GitHub Pages enabled and the site answers. Nothing else to declare. For each one the hub reads the repository and the site:
+Le hub relie chaque projet, sa vitrine et son dépôt. Il présente les outils et leur compréhension pour le public, et publie les mêmes informations sous des formes lisibles par les agents et les moteurs de recherche. Chaque vitrine de projet reste sur son propre site ; le hub y renvoie.
 
-| It finds | It does with it |
-|---|---|
-| the repository description, else the site's meta description, else the README's first paragraph | the project's blurb, in the page, `llms.txt` and the JSON |
-| the site's `llms.txt`, if it publishes one | links it next to the project |
-| the site's `sitemap.xml`, if it publishes one | lists it in the host `sitemap.xml` (a sitemap index), so each project keeps its own |
-| the site's `.well-known/ai-catalog.json`, if it publishes one | merges its entries into the host catalog |
-| a site on another domain (custom domain) | links it, and keeps it out of this host's sitemap |
+## Démarrer
 
-So the more a project publishes for agents (BigStarter does), the more the hub carries, with no change here.
-
-## Configure: `site.json`
-
-| Key | Meaning |
-|---|---|
-| `title`, `tagline`, `description`, `about`, `lang` (`fr` or `en`) | the page and `llms.txt` header |
-| `include_forks` | list forks too (default `false`) |
-| `archive_after_days` | projects not touched for this long, and not featured, go to a collapsed Archive section (default `730`) |
-| `ai_train_default` | whether crawlers whose purpose is model training may read the sites (default `true`: nothing changes for existing sites) |
-| `repos.<name>.featured` | show first, never archived |
-| `repos.<name>.ai_train` | override the training policy for one project (BigStarter is `false`) |
-| `repos.<name>.hidden` | leave out of the hub |
-| `repos.<name>.title`, `.description` | override the display name or blurb |
-
-Retrieval and answer agents are never restricted: only training crawlers follow `ai_train`, per repository, using path rules in `robots.txt`.
-
-## Run it
+Node.js 22, sans dépendance.
 
 ```bash
-node --test scripts/lib.test.mjs                 # renderers
-GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs --out _site   # token optional, raises the API limit
+node generate.mjs --preview   # aperçu local dans out/, liens relatifs
+node generate.mjs             # construction publiée, liens absolus
+node generate.mjs --reseau    # idem, en relisant ce que publie chaque vitrine
 ```
 
-The workflow `build.yml` does the same and deploys with GitHub Pages (Settings, Pages, Source: GitHub Actions). It also commits a `.keepalive` at most once a month, because GitHub disables scheduled workflows after 60 days without repository activity.
+## Structure
 
-## Search engines
+| Fichier | Rôle |
+|---|---|
+| `generate.mjs` | Le seul écrivain du HTML : pages FR et EN, fichiers pour agents, contrôles |
+| `data/projets.mjs` | Une fiche par dépôt : phrase courte, statut, licence, vitrine, relations documentées |
+| `data/site.mjs`, `data/recit.mjs` | Navigation, textes d'accueil, évolution |
+| `data/comprendre.mjs`, `data/mcp.mjs`, `data/passerelle.mjs`, `data/outils.mjs`, `data/besoins.mjs`, `data/widgets.mjs`, `data/details.mjs` | Contenu des pages thématiques |
+| `.github/workflows/build.yml` | Contrôle, construction et publication : à chaque changement et chaque jour |
 
-Submit `https://nic01asfr.github.io/sitemap.xml` once in Google Search Console and Bing Webmaster Tools. That needs your account, so it is not automated here.
+## Pour les agents
+
+| Surface | Contenu |
+|---|---|
+| [llms.txt](https://nic01asfr.github.io/llms.txt), [llms-full.txt](https://nic01asfr.github.io/llms-full.txt) | Le hub en texte, en français ; versions anglaises sous `/en/` |
+| [api/index.json](https://nic01asfr.github.io/api/index.json) | Les fiches complètes des projets et des widgets |
+| [api/reseau.json](https://nic01asfr.github.io/api/reseau.json) | Ce que chaque vitrine lit pour se rattacher au hub : fiche, famille, relations documentées |
+| [.well-known/ai-catalog.json](https://nic01asfr.github.io/.well-known/ai-catalog.json) | Le catalogue de ces fichiers, avec ceux que publient les vitrines |
+
+Les règles de travail sur ce dépôt sont dans [AGENTS.md](AGENTS.md).
+
+## Vérifier
+
+`node generate.mjs --check` applique les garde-fous sans rien écrire : données cohérentes, termes tenus hors du site public, titres et descriptions dans les longueurs utiles au référencement, un seul titre principal par page, liens entre langues. La construction échoue plutôt que de publier une page qui ne les respecte pas.
+
+## Publier
+
+Un push sur `main` reconstruit et publie le site. Une reconstruction quotidienne relit les vitrines : leurs `llms.txt`, plans du site et catalogues sont alors reliés depuis le hub. Les robots d'entraînement suivent la règle déclarée pour chaque dépôt dans sa fiche (`ai_train`).
+
+## Contribuer
+
+Une modification passe par une pull request ; le workflow y lance les mêmes contrôles. Le contenu se change dans `data/`, jamais dans le HTML produit.
+
+## Licence
+
+À préciser.
+
+Les projets et propos présentés sur ce site n'engagent que leur auteur et ne représentent aucune structure ni organisation.
