@@ -584,7 +584,7 @@ function pageCatalogue(lang) {
   const sections = c.ordre_axes.map(ax => {
     const items = projets.filter(p => p.axe === ax);
     if (!items.length) return '';
-    return `<section aria-labelledby="ax-${ax}"><div class="wrap"><h2 id="ax-${ax}">${esc(L(SITE.axes[ax], lang))}</h2><div class="grid">${items.map(p => carte(page, p)).join('')}</div></div></section>`;
+    return `<section aria-labelledby="ax-${ax}"><div class="wrap"><h2 id="ax-${ax}">${esc(L(SITE.axes[ax], lang))}</h2><div class="grid">${items.map(p => carte(page, p).replace(/^<(a|div) class="card"/, `<$1 class="card" id="p-${p.slug}"`)).join('')}</div></div></section>`;
   }).join('');
   const body = hero(page, { ...c, eyebrow: { fr: 'Catalogue', en: 'Catalogue' }, extra: legendeTech(lang) }) + sections +
     `<section aria-labelledby="meth"><div class="wrap"><h2 id="meth">${esc(L(c.s_methode, lang))}</h2><p class="lead">${esc(L(c.methode, lang))}</p></div></section>`;
@@ -757,7 +757,7 @@ ajouter('api/reseau.json', JSON.stringify({
   consigne: { fr: 'Chaque vitrine renvoie au hub et à sa fiche, cite ses relations documentées et les projets de sa famille sur le hub, présentés comme tels ; aucun autre rapprochement.', en: 'Each showcase links to the hub and to its record, cites its documented relations and the projects of its family on the hub, presented as such; no other connection.' },
   familles: SITE.axes,
   projets: projets.map(p => ({ slug: p.slug, nom: p.nom, depot: `https://github.com/${p.depot}`, vitrine: p.site || null,
-    fiche: p.page ? { fr: abs('fr', `projets/${p.slug}/`), en: abs('en', `projets/${p.slug}/`) } : null,
+    fiche: p.page ? { fr: abs('fr', `projets/${p.slug}/`), en: abs('en', `projets/${p.slug}/`) } : { fr: abs('fr', `projets/#p-${p.slug}`), en: abs('en', `projets/#p-${p.slug}`) },
     court: p.court, famille: p.axe, statut: p.statut, licence: p.licence, upstream: p.upstream || null,
     relations: (p.relations || []).filter(r => r.cible && bySlug[r.cible]).map(r => ({ type: r.type, cible: r.cible })),
     agents: DECOUVERT[p.slug] || {} })),
