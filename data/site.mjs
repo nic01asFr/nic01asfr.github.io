@@ -5,13 +5,14 @@ export const SITE = {
   github: 'https://github.com/nic01asFr',
   auteur: 'Nicolas (nic01asFr)',
   nav: [
-    // Onglets visibles : 5. Les pages « sec » ne sont pas des onglets ;
-    // elles allument l'onglet parent (aussi) et figurent dans le pied de page.
+    // Onglets visibles : 3. Les pages « sec » ne sont pas des onglets ;
+    // elles allument l'onglet parent (aussi), sont reliées depuis le contenu
+    // et figurent dans le pied de page.
     { id: 'comprendre', fr: 'Comprendre', en: 'Understand', aussi: ['demarche'] },
-    { id: 'solutions', fr: 'Solutions', en: 'Solutions', aussi: ['atelier', 'grist', 'widgets', 'outils'] },
-    { id: 'mcp', fr: 'MCP', en: 'MCP' },
+    { id: 'solutions', fr: 'Solutions', en: 'Solutions', aussi: ['atelier', 'grist', 'widgets', 'outils', 'mcp', 'projets', 'besoins'] },
     { id: 'evolution', fr: 'Évolution', en: 'Evolution', aussi: ['parcours'] },
-    { id: 'projets', fr: 'Catalogue', en: 'Catalogue', aussi: ['besoins'] },
+    { id: 'mcp', fr: 'MCP', en: 'MCP', sec: true },
+    { id: 'projets', fr: 'Catalogue', en: 'Catalogue', sec: true },
     { id: 'demarche', fr: 'Démarche', en: 'Approach', sec: true },
     { id: 'outils', fr: 'Socle', en: 'Foundations', sec: true },
     { id: 'besoins', fr: 'Besoins', en: 'Needs', sec: true },
