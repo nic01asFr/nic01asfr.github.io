@@ -755,7 +755,7 @@ ajouter('robots.txt', ['# Règles du domaine nic01asfr.github.io : le hub et cha
 ajouter('api/reseau.json', JSON.stringify({
   version: 1, hub: SITE.url + '/', donnees_au: DONNEES_AU,
   consigne: { fr: 'Chaque vitrine renvoie au hub et à sa fiche, cite ses relations documentées et les projets de sa famille sur le hub, présentés comme tels ; aucun autre rapprochement.', en: 'Each showcase links to the hub and to its record, cites its documented relations and the projects of its family on the hub, presented as such; no other connection.' },
-  familles: SITE.axes,
+  familles: SITE.axes, relations_types: SITE.relations,
   projets: projets.map(p => ({ slug: p.slug, nom: p.nom, depot: `https://github.com/${p.depot}`, vitrine: p.site || null,
     fiche: p.page ? { fr: abs('fr', `projets/${p.slug}/`), en: abs('en', `projets/${p.slug}/`) } : { fr: abs('fr', `projets/#p-${p.slug}`), en: abs('en', `projets/#p-${p.slug}`) },
     court: p.court, famille: p.axe, statut: p.statut, licence: p.licence, upstream: p.upstream || null,
@@ -763,6 +763,8 @@ ajouter('api/reseau.json', JSON.stringify({
     agents: DECOUVERT[p.slug] || {} })),
   widgets: WIDGETS.map(w => ({ id: w.id, nom: w.nom, vitrine: w.vitrine || null, fiche: { fr: abs('fr', `widgets/${w.id}/`), en: abs('en', `widgets/${w.id}/`) }, court: w.court, partie_de: 'widgets-grist' })),
 }, null, 2));
+// Script commun que chaque vitrine inclut d'une ligne (bandeau, « Dans le même ensemble », JSON-LD).
+ajouter('reseau.js', fs.readFileSync(new URL('./data/reseau.client.js', import.meta.url), 'utf8'));
 ajouter('api/index.json', JSON.stringify({ nom: 'nic01asFr', url: SITE.url, donnees_au: DONNEES_AU, axes: SITE.axes, projets: projets.map(fichejson), widgets: WIDGETS.map(w => ({ id: w.id, nom: w.nom, url: SITE.url + '/widgets/' + w.id + '/', partie_de: 'widgets-grist', fonctions: w.fonctions.map(f => ({ fr: f.fr, en: f.en })) })) }, null, 2));
 for (const p of projets) ajouter(`api/projets/${p.slug}.json`, JSON.stringify(fichejson(p), null, 2));
 ajouter('.well-known/ai-catalog.json', JSON.stringify({ name: 'nic01asFr', description: RECIT.accueil.desc.en, entries: [

@@ -35,6 +35,7 @@ node generate.mjs --reseau    # same, rereading what each showcase publishes
 | [llms.txt](https://nic01asfr.github.io/en/llms.txt), [llms-full.txt](https://nic01asfr.github.io/en/llms-full.txt) | The hub as text, in English; French versions at the root |
 | [api/index.json](https://nic01asfr.github.io/api/index.json) | The full records of the projects and widgets |
 | [api/reseau.json](https://nic01asfr.github.io/api/reseau.json) | What each showcase reads to attach itself to the hub: record, family, documented relations |
+| [reseau.js](https://nic01asfr.github.io/reseau.js) | Shared script each showcase includes with one line: banner to the hub and the record, "In the same set" block, JSON-LD. One line: `<script src="https://nic01asfr.github.io/reseau.js" data-projet="SLUG" defer></script>` |
 | [.well-known/ai-catalog.json](https://nic01asfr.github.io/.well-known/ai-catalog.json) | The catalogue of these files, with those the showcases publish |
 
 The rules for working on this repository are in [AGENTS.md](AGENTS.md).
