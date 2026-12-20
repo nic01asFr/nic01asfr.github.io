@@ -142,7 +142,7 @@ export function verifierTon(v) {
 // ───────── Thème ─────────
 // Service à soi : le thème maison tel quel. Service hébergé : la couleur du service en principale, dérivée en clair et
 // en sombre avec les mêmes seuils de contraste ; le logo garde le bleu, son coin prend la couleur du service.
-function themeHote(hote) {
+export function themeHote(hote) {
   if (!hote) return `:root{--marque-coin:${MARQUE_ROUGE}}`;
   const h = HOTES[hote];
   const vars = t => [
