@@ -250,7 +250,12 @@ function pageAccueil(lang) {
   // Les projets d'abord : ceux qui ont une page, par axe, avec l'image de leur vitrine quand elle existe.
   const A = SITE.atelier;
   const ordreAtelier = ['atelier-sspcloud', 'wikichat', ...A.ordre_services, ...A.ordre_bureaux, 'qgisremotemcp'];
-  const groupe = slugs => `<div class="grid">${slugs.map(sl => bySlug[sl]).filter(p => p && p.page).map(p => carte(page, p, { vignette: true })).join('')}</div>`;
+  // Les projets qui ont une image de vitrine passent en premier : les rangées restent homogènes.
+  const groupe = slugs => {
+    const ps = slugs.map(sl => bySlug[sl]).filter(p => p && p.page);
+    const tri = [...ps.filter(p => DECOUVERT[p.slug]?.image), ...ps.filter(p => !DECOUVERT[p.slug]?.image)];
+    return `<div class="grid">${tri.map(p => carte(page, p, { vignette: true })).join('')}</div>`;
+  };
   const autres = projets.filter(p => p.page && !ordreAtelier.includes(p.slug) && p.axe !== 'grist');
   const evol = RECIT.chrono.filter(x => c.evol_ids.includes(x.id));
   const sec = (id, h, intro, inner) => `<section aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(L(h, lang))}</h2>${intro ? `<p class="sub">${avecLiens(page, lang, L(intro, lang))}</p>` : ''}${inner}</div></section>`;
