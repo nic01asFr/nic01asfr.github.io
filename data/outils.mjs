@@ -1,14 +1,14 @@
 // Pages « Solutions » et « Outils ». Uniquement des faits présents dans les fiches du catalogue.
 export const PRODUITS = {
-  titre: { fr: 'Les solutions — des axes communs, un même objectif', en: 'The solutions — shared axes, one objective' },
+  titre: { fr: 'Les projets, par axe — Atelier sur SSPCloud, Grist', en: 'The projects, by axis — Atelier on SSPCloud, Grist' },
   desc: {
-    fr: 'Plusieurs solutions, chacune autonome, rangées sur des axes communs et cadrés (l’Atelier sur SSPCloud, Grist) et tournées vers un même objectif.',
-    en: 'Several solutions, each stand-alone, arranged on shared, well-defined axes (the Atelier on SSPCloud, Grist) and aimed at one objective.',
+    fr: 'Les projets publics de nic01asFr, sur deux axes : un assistant IA qui travaille sur SSPCloud (l’Atelier et ses services) et des applications métier sur Grist.',
+    en: 'nic01asFr’s public projects, on two axes: an AI assistant working on SSPCloud (the Atelier and its services), and business applications built on Grist.',
   },
-  h1: { fr: 'Plusieurs solutions, des axes communs, un même |objectif|.', en: 'Several solutions, shared axes, one |objective|.' },
+  h1: { fr: 'Les projets, |par axe|.', en: 'The projects, |by axis|.' },
   lead: {
-    fr: 'Chaque solution répond à un besoin précis et se suffit à elle-même. Toutes se rangent sur des axes communs et cadrés, partagent les mêmes conventions (le standard MCP, des contrats de données, une forme commune pour les services) et servent un même objectif : un assistant qui accède à tout ce qui est traité, le comprend et le manipule.',
-    en: 'Each solution answers a precise need and stands on its own. All of them sit on shared, well-defined axes, share the same conventions (the MCP standard, data contracts, a common form for services) and serve one objective: an assistant that can reach, understand and handle everything being worked on.',
+    fr: 'Deux axes : un assistant IA qui travaille sur SSPCloud, avec l’Atelier et ses services, et des applications métier construites sur Grist. Chaque projet est autonome et se déploie seul ; tous suivent les mêmes conventions.',
+    en: 'Two axes: an AI assistant working on SSPCloud, with the Atelier and its services, and business applications built on Grist. Each project stands alone and deploys on its own; all follow the same conventions.',
   },
   s_amont: { fr: 'En amont : sspcloud-mcp', en: 'Upstream: sspcloud-mcp' },
   amont: {

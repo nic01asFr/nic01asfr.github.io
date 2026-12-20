@@ -45,6 +45,7 @@ code{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,mon
 /* Grille de cartes : 3, 2 puis 1 colonne */
 .grid{display:grid;gap:var(--espace-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--rayon-grand);padding:var(--espace-5);display:flex;flex-direction:column;gap:var(--espace-2);text-decoration:none;color:var(--fg);transition:border-color var(--duree-longue),box-shadow var(--duree-longue)}
+.card .vig{display:block;width:calc(100% + 2 * var(--espace-5));max-width:none;margin:calc(-1 * var(--espace-5)) calc(-1 * var(--espace-5)) var(--espace-2);aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line);border-radius:var(--rayon-grand) var(--rayon-grand) 0 0;background:var(--kit-surface-2)}
 a.card:hover{border-color:var(--acc);box-shadow:0 2px 0 var(--acc)}
 .card p{margin:0;color:var(--dim)}.card .meta{margin-top:auto;padding-top:var(--espace-3);display:flex;flex-wrap:wrap;gap:var(--espace-2);align-items:center}
 .card h3{color:var(--fg)}

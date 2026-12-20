@@ -201,7 +201,7 @@ function etatBadge(p, lang) {
   const t = `${L(ETAT_LIB[cle], lang)} — ${lang === 'fr' ? 'dernière mise à jour' : 'last update'} ${p.maj}`;
   return `<span class="etat etat-${cle}" title="${esc(t)}"><i aria-hidden="true"></i>${esc(L(ETAT_LIB[cle], lang))}</span>`;
 }
-function carte(page, p) {
+function carte(page, p, { vignette = false } = {}) {
   const lang = page.lang;
   const u = k => L(SITE.ui[k], lang);
   const ks = techsProjet(p);
@@ -210,7 +210,9 @@ function carte(page, p) {
   const tags = redondant ? '' : `<span class="tag">${esc(lib)}</span>`;
   const forkTitre = p.statut === 'fork' ? `${L(SITE.ui.fork_de, lang)} ${p.upstream?.nom || ''}`.trim() : '';
   const forkMark = p.statut === 'fork' ? `<span class="forkmark" role="img" title="${esc(forkTitre)}" aria-label="${esc(forkTitre)}"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg></span>` : '';
-  const inner = `${forkMark}<h3>${esc(p.nom)}</h3><p>${esc(p.court[lang])}</p>${p.statut === 'fork' && p.upstream ? `<p class="forkde">${esc(L(SITE.ui.fork_de, lang))} ${p.page || !p.upstream.url ? `<b>${esc(p.upstream.nom)}</b>` : `<a href="${p.upstream.url}" rel="noopener"><b>${esc(p.upstream.nom)}</b></a>`}</p>` : ''}<div class="meta">${etatBadge(p, lang)}${tags}${techBadges(ks)}</div>`;
+  const img = vignette ? DECOUVERT[p.slug]?.image : null;
+  const vig = img ? `<img class="vig" src="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '';
+  const inner = `${vig}${forkMark}<h3>${esc(p.nom)}</h3><p>${esc(p.court[lang])}</p>${p.statut === 'fork' && p.upstream ? `<p class="forkde">${esc(L(SITE.ui.fork_de, lang))} ${p.page || !p.upstream.url ? `<b>${esc(p.upstream.nom)}</b>` : `<a href="${p.upstream.url}" rel="noopener"><b>${esc(p.upstream.nom)}</b></a>`}</p>` : ''}<div class="meta">${etatBadge(p, lang)}${tags}${techBadges(ks)}</div>`;
   if (p.page) return `<a class="card" href="${pageHref(page, lang, 'projets/' + p.slug + '/')}">${inner}</a>`;
   return `<div class="card">${inner}<p><a href="https://github.com/${p.depot}">${esc(u('repo'))}${EXT}</a></p></div>`;
 }
@@ -234,21 +236,29 @@ function stackGrist(page, lang) {
 }
 
 // ───────── 4. Pages ─────────
+// Un texte de données avec des liens en ligne : [texte](page/#ancre), cible relative au site.
+function avecLiens(page, lang, t) {
+  return esc(t).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, cible) => {
+    const [p, ancre] = cible.split('#');
+    return `<a href="${pageHref(page, lang, p)}${ancre ? '#' + ancre : ''}">${txt}</a>`;
+  });
+}
+
 function pageAccueil(lang) {
-  const page = { lang, path: '' }; const c = RECIT.accueil; const u = k => L(SITE.ui[k], lang);
-  const btns = `<div class="btns"><a class="btn" href="${pageHref(page, lang, 'demarche/')}">${esc(L(c.btn1, lang))}</a><a class="btn alt" href="${pageHref(page, lang, 'projets/')}">${esc(L(c.btn2, lang))}</a></div>`;
-  const fil = c.fil.map((f, i) => `<div class="stmt"><span class="num">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(L(f.t, lang))}</h3><p>${esc(L(f.d, lang))}</p><a href="${pageHref(page, lang, f.h + '/')}">${esc(L(f.l, lang))} →</a></div></div>`).join('');
-  const idees = c.idees.map(i => `<div class="card"><span class="num" style="font-size:2.2rem">${i.n}</span><h3>${esc(L(i.t, lang))}</h3><p>${esc(L(i.d, lang))}</p></div>`).join('');
+  const page = { lang, path: '' }; const c = RECIT.accueil;
+  const btns = `<div class="btns"><a class="btn" href="${pageHref(page, lang, 'solutions/')}">${esc(L(c.btn1, lang))}</a><a class="btn alt" href="${SITE.github}">${esc(L(c.btn2, lang))}${EXT}</a></div>`;
+  // Les projets d'abord : ceux qui ont une page, par axe, avec l'image de leur vitrine quand elle existe.
+  const A = SITE.atelier;
+  const ordreAtelier = ['atelier-sspcloud', 'wikichat', ...A.ordre_services, ...A.ordre_bureaux, 'qgisremotemcp'];
+  const groupe = slugs => `<div class="grid">${slugs.map(sl => bySlug[sl]).filter(p => p && p.page).map(p => carte(page, p, { vignette: true })).join('')}</div>`;
+  const autres = projets.filter(p => p.page && !ordreAtelier.includes(p.slug) && p.axe !== 'grist');
   const evol = RECIT.chrono.filter(x => c.evol_ids.includes(x.id));
-  const une = projets.filter(p => p.featured).map(p => `<a class="card" href="${pageHref(page, lang, 'projets/' + p.slug + '/')}"><span class="tag acc">${esc(u('une'))}</span><h3>${esc(p.nom)}</h3><p>${esc(p.resume[lang])}</p></a>`).join('');
-  const entrer = c.entrer.map(e => `<div class="row"><div class="k">${esc(L(e.l, lang))}</div><div class="v"><a href="${pageHref(page, lang, e.brut ? e.h : e.h + '/')}">${esc(L(e.e, lang))}</a></div></div>`).join('');
+  const sec = (id, h, intro, inner) => `<section aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(L(h, lang))}</h2>${intro ? `<p class="sub">${avecLiens(page, lang, L(intro, lang))}</p>` : ''}${inner}</div></section>`;
   const body = hero(page, { ...c, extra: btns }) +
-    `<section aria-labelledby="fil"><div class="wrap"><h2 id="fil">${esc(L(c.s_fil, lang))}</h2><div class="stmts">${fil}</div></div></section>
-<section aria-labelledby="idees"><div class="wrap"><h2 id="idees">${esc(L(c.s_idees, lang))}</h2><p class="sub">${esc(L(c.s_idees_d, lang))}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">${idees}</div></div></section>
-<section aria-labelledby="univers"><div class="wrap"><h2 id="univers">${esc(L(c.s_univers, lang))}</h2><p class="sub">${esc(L(c.s_univers_d, lang))}</p><div class="duo">${stackAtelier(page, lang, false)}${stackGrist(page, lang)}</div><div class="bridge">MCP</div></div></section>
-<section aria-labelledby="evol"><div class="wrap"><h2 id="evol">${esc(L(c.s_evol, lang))}</h2><p class="sub">${esc(L(c.s_evol_d, lang))}</p>${tree(evol, lang)}<div class="btns"><a class="btn alt" href="${pageHref(page, lang, 'evolution/')}">${esc(L(c.btn_parcours, lang))}</a></div></div></section>
-<section aria-labelledby="une"><div class="wrap"><h2 id="une">${esc(u('une'))}</h2><div class="grid">${une}</div></div></section>
-<section aria-labelledby="entrer"><div class="wrap"><h2 id="entrer">${esc(L(c.s_entrer, lang))}</h2><div class="rows">${entrer}</div></div></section>`;
+    sec('atelier', c.s_atelier, c.atelier_intro, groupe(ordreAtelier)) +
+    sec('grist', c.s_grist, c.grist_intro, groupe(['widgets-grist', 'gristcoder', 'mcp-server-grist'])) +
+    sec('autres', c.s_autres, c.autres_intro, groupe(autres.map(p => p.slug))) +
+    sec('evol', c.s_evol, c.s_evol_d, `${tree(evol, lang)}<div class="btns"><a class="btn alt" href="${pageHref(page, lang, 'evolution/')}">${esc(L(c.btn_parcours, lang))}</a><a class="btn alt" href="${pageHref(page, lang, 'demarche/')}">${esc(L(c.btn_demarche, lang))}</a></div>`);
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebSite', name: 'nic01asFr', url: SITE.url + '/', inLanguage: lang, description: L(c.desc, lang) },
     { '@type': 'Person', name: 'Nicolas', url: SITE.github, sameAs: [SITE.github, SITE.url + '/'], knowsAbout: ['SSPCloud', 'Onyxia', 'Model Context Protocol', 'Grist', 'AI agents', 'Open source'] }] };
@@ -334,7 +344,7 @@ function pageProduits(lang) {
   const grille = ids => `<div class="grid">${ids.map(s => carte(page, bySlug[s])).join('')}</div>`;
   const widgets = `<div class="grid">${WIDGETS.map(w => `<a class="card" href="${pageHref(page, lang, 'widgets/' + w.id + '/')}"><h3>${esc(w.nom)}</h3><p>${esc(L(w.court, lang))}</p></a>`).join('')}</div>`;
   const btn = (p, t, alt) => `<a class="btn${alt ? ' alt' : ''}" href="${pageHref(page, lang, p)}">${esc(L(t, lang))}</a>`;
-  const body = hero(page, { ...c, eyebrow: { fr: 'Solutions', en: 'Solutions' } }) +
+  const body = hero(page, { ...c, eyebrow: { fr: 'Projets', en: 'Projects' } }) +
     sec('amont', L(c.s_amont, lang), `<div class="grid">${carte(page, bySlug['sspcloud-mcp'])}</div><div class="note" style="margin-top:18px">${ul(c.amont[lang])}</div>`) +
     sec('atelier', L(c.s_atelier, lang), stackAtelier(page, lang, false) + `<h3 style="margin-top:28px">${esc(L(c.s_coeur, lang))}</h3>` + grille(['atelier-sspcloud', 'wikichat']) + `<h3 style="margin-top:28px">${esc(L(c.s_services, lang))}</h3>` + grille(A.ordre_services.filter(s => s !== 'sspcloud-mcp')) + `<h3 style="margin-top:28px">${esc(L(c.s_bureaux, lang))}</h3>` + grille([...A.ordre_bureaux, 'qgisremotemcp']) + `<div class="btns">${btn('atelier/', c.btn_atelier)}${btn('atelier/passerelle/', c.btn_passerelle, true)}${btn('mcp/', { fr: 'Les serveurs MCP et comment les brancher', en: 'The MCP servers and how to plug them in' }, true)}</div>`, L(c.atelier_lead, lang)) +
     sec('grist', L(c.s_grist, lang), `<h3>${esc(L(c.s_mcp, lang))}</h3>${grille(['mcp-server-grist', 'gristcoder'])}<h3 style="margin-top:28px">${esc(L(c.s_widgets, lang))}</h3>${grille(['widgets-grist'])}${widgets}<div class="btns">${btn('grist/', c.btn_grist)}</div>`, L(c.grist_lead, lang)) +

@@ -3,50 +3,40 @@
 // un rapprochement entre projets est soit documenté, soit présenté comme piste.
 export const RECIT = {
   accueil: {
-    titre: { fr: 'nic01asFr — des outils d’IA libres, souverains, auto-hébergeables', en: 'nic01asFr — open, sovereign, self-hostable AI tools' },
+    titre: { fr: 'nic01asFr — projets libres : IA sur SSPCloud, applications Grist', en: 'nic01asFr — open projects: AI on SSPCloud, Grist applications' },
     desc: {
-      fr: 'Ce qui est construit, pourquoi et comment : un assistant IA complet sur une infrastructure publique, et des applications métier bâties sur Grist.',
-      en: 'What is built, why and how: a complete AI assistant on public infrastructure, and business applications built on Grist.',
+      fr: 'Les projets libres de nic01asFr : un assistant IA qui travaille sur une infrastructure publique (SSPCloud), et des applications métier construites sur Grist.',
+      en: 'nic01asFr’s open projects: an AI assistant working on public infrastructure (SSPCloud), and business applications built on Grist.',
     },
     eyebrow: { fr: 'nic01asFr · projets libres', en: 'nic01asFr · open projects' },
-    h1: { fr: 'Des outils d’IA |libres, |souverains, |auto-hébergeables.', en: 'Open, |sovereign, |self-hostable |AI tools.' },
+    h1: { fr: 'Des projets libres, |autour de l’IA, |de SSPCloud |et de Grist.', en: 'Open projects |around AI, |SSPCloud |and Grist.' },
     lead: {
-      fr: 'Des outils pour qu’un assistant IA complet et des applications métier restent entre les mains de ceux qui s’en servent, notamment les agents publics. Ce site présente le travail, son sens, et la façon dont les pièces s’emboîtent.',
-      en: 'Tools so that a complete AI assistant and business applications stay in the hands of the people who use them, public servants in particular. This site presents the work, its purpose, and how the pieces fit together.',
+      fr: 'Un assistant IA qui travaille sur une infrastructure publique, et des applications métier construites sur un logiciel libre. Chaque projet a sa page, son code, et souvent une vitrine pour le voir en action.',
+      en: 'An AI assistant working on public infrastructure, and business applications built on open-source software. Each project has its page, its code, and often a showcase to see it in action.',
     },
-    btn1: { fr: 'Comprendre la démarche', en: 'Understand the approach' },
-    btn2: { fr: 'Voir les projets', en: 'See the projects' },
-    s_fil: { fr: 'Trois phrases pour tout résumer', en: 'Three sentences to sum it all up' },
-    fil: [
-      { t: { fr: 'Une IA qui travaille seule, sur une infrastructure publique.', en: 'An AI that works on its own, on public infrastructure.' }, d: { fr: 'C’est l’Atelier : un poste de travail d’IA qui tourne sur SSPCloud, avec ses outils, ses agents planifiés et ses bureaux dans le navigateur.', en: 'This is the Atelier: an AI workstation running on SSPCloud, with its tools, scheduled agents and desktops in the browser.' }, h: 'atelier', l: { fr: 'Découvrir l’Atelier', en: 'Explore the Atelier' } },
-      { t: { fr: 'Des documents qui deviennent des applications.', en: 'Documents that become applications.' }, d: { fr: 'C’est l’axe Grist : un tableur-base de données libre dont on fait des applications métier, construites à la main, puis par une IA.', en: 'This is the Grist axis: an open-source spreadsheet-database turned into business applications, built by hand, then by an AI.' }, h: 'grist', l: { fr: 'Découvrir l’axe Grist', en: 'Explore the Grist axis' } },
-      { t: { fr: 'Des briques ouvertes, branchées par un standard commun.', en: 'Open building blocks, plugged together through a common standard.' }, d: { fr: 'Les services exposent leurs outils en MCP, un standard qui permet à une IA d’utiliser des outils. C’est ce qui les fait tenir ensemble.', en: 'The services expose their tools over MCP, a standard that lets an AI use tools. That is what makes them hold together.' }, h: 'demarche', l: { fr: 'Lire la démarche', en: 'Read the approach' } },
-    ],
-    s_idees: { fr: 'Les idées qui reviennent partout', en: 'The ideas that keep coming back' },
-    s_idees_d: { fr: 'Quatre idées, vérifiables dans les dépôts, structurent l’ensemble. La page Démarche les détaille.', en: 'Four ideas, verifiable in the repositories, structure the whole. The Approach page details them.' },
-    idees: [
-      { n: '01', t: { fr: 'Garder les outils entre les mains de ceux qui s’en servent.', en: 'Keep the tools in the hands of the people who use them.' }, d: { fr: 'Les projets tournent sur une infrastructure publique (SSPCloud) et s’appuient sur un logiciel libre (Grist). Ils sont conçus pour s’auto-héberger.', en: 'The projects run on public infrastructure (SSPCloud) and build on open-source software (Grist). They are designed to be self-hosted.' } },
-      { n: '02', t: { fr: 'Standardiser pour que chaque nouveau service coûte moins.', en: 'Standardise so each new service costs less.' }, d: { fr: 'Les services de l’Atelier sont packagés de la même façon et exposent leurs outils en MCP. On en installe un sans réapprendre le suivant.', en: 'The Atelier’s services are packaged the same way and expose their tools over MCP. Installing one requires no relearning for the next.' } },
-      { n: '03', t: { fr: 'Faire travailler des agents pour de vrai, même machine éteinte.', en: 'Put agents to real work, even with the machine off.' }, d: { fr: 'Un assistant peut être planifié, reprendre un travail, se coordonner avec d’autres agents et utiliser de vrais bureaux, Blender ou QGIS, dans le navigateur.', en: 'An assistant can be scheduled, pick up a task, coordinate with other agents and use real desktops, Blender or QGIS, in the browser.' } },
-      { n: '04', t: { fr: 'Transformer un document en application.', en: 'Turn a document into an application.' }, d: { fr: 'Dans Grist, un document devient une application : composée à la main, puis par une IA, puis pilotée par MCP. Chaque étape a laissé des savoir-faire réutilisés.', en: 'In Grist, a document becomes an application: composed by hand, then by an AI, then driven over MCP. Each step left know-how that was reused.' } },
-    ],
-    s_univers: { fr: 'Les deux univers, vus d’en haut', en: 'The two universes, seen from above' },
-    s_univers_d: { fr: 'Un agent travaille dans l’Atelier ; les services qu’il utilise sont des dépôts autonomes, qu’il atteint en MCP. Grist se branche par le même canal.', en: 'An agent works inside the Atelier; the services it uses are stand-alone repositories, reached over MCP. Grist plugs in through the same channel.' },
+    btn1: { fr: 'Voir les projets', en: 'See the projects' },
+    btn2: { fr: 'Le code sur GitHub', en: 'The code on GitHub' },
+    // Les notions sont reliées là où le texte en parle : [texte](page/#ancre).
+    s_atelier: { fr: 'L’Atelier, sur SSPCloud', en: 'The Atelier, on SSPCloud' },
+    atelier_intro: {
+      fr: 'L’Atelier fait travailler Claude Code sur un pod SSPCloud personnel : un [agent](comprendre/#n-agent) qui garde la trace de son travail, planifiable, et qui se sert d’outils branchés par [MCP](mcp/), un standard qui permet à une IA d’utiliser des outils. Chaque service ci-dessous est un dépôt autonome, [installé sur SSPCloud](comprendre/#n-sspcloud) de la même façon.',
+      en: 'The Atelier puts Claude Code to work on a personal SSPCloud pod: an [agent](comprendre/#n-agent) that keeps track of its work, can be scheduled, and uses tools plugged in through [MCP](mcp/), a standard that lets an AI use tools. Each service below is a stand-alone repository, [installed on SSPCloud](comprendre/#n-sspcloud) the same way.',
+    },
+    s_grist: { fr: 'Grist', en: 'Grist' },
+    grist_intro: {
+      fr: 'Grist est un tableur-base de données libre dont on fait des applications métier : [les données y vivent](comprendre/#n-grist) avec leurs formules et leurs droits. Un assistant le pilote par [MCP](mcp/), et des widgets l’étendent.',
+      en: 'Grist is an open-source spreadsheet-database turned into business applications: [the data lives there](comprendre/#n-grist) with its formulas and permissions. An assistant drives it through [MCP](mcp/), and widgets extend it.',
+    },
+    s_autres: { fr: 'Et aussi', en: 'Also' },
+    autres_intro: {
+      fr: 'Des projets plus petits, des forks et des expériences : le [catalogue](projets/) les liste tous, avec leur statut.',
+      en: 'Smaller projects, forks and experiments: the [catalogue](projets/) lists them all, with their status.',
+    },
+    btn_demarche: { fr: 'Pourquoi ces projets', en: 'Why these projects' },
     s_evol: { fr: 'D’où ça vient', en: 'Where it comes from' },
     s_evol_d: { fr: 'Comment les outils ont pris forme, étape par étape, de 2025 à aujourd’hui.', en: 'How the tools took shape, step by step, from 2025 to today.' },
     evol_ids: ['2025-05f', '2025-09', '2026-03', '2026-06', '2026-08'],
     btn_parcours: { fr: 'Voir toute l’évolution et les convergences', en: 'See the whole evolution and the convergences' },
-    s_entrer: { fr: 'Par où entrer', en: 'Where to start' },
-    entrer: [
-      { l: { fr: 'Découvrir sans prérequis', en: 'Start with no prior knowledge' }, e: { fr: 'Comprendre, en 8 étapes', en: 'Understand, in 8 steps' }, h: 'comprendre' },
-      { l: { fr: 'Le sens de la démarche', en: 'The purpose behind it' }, e: { fr: 'La démarche', en: 'The approach' }, h: 'demarche' },
-      { l: { fr: 'Voir d’où ça vient', en: 'See where it comes from' }, e: { fr: 'L’évolution des outils', en: 'How the tools evolved' }, h: 'evolution' },
-      { l: { fr: 'Déployer une IA autonome sur SSPCloud', en: 'Deploy an autonomous AI on SSPCloud' }, e: { fr: 'L’Atelier', en: 'The Atelier' }, h: 'atelier' },
-      { l: { fr: 'Utilisateurs de Grist', en: 'Grist users' }, e: { fr: 'L’axe Grist, puis Widgets-Grist', en: 'The Grist axis, then Widgets-Grist' }, h: 'grist' },
-      { l: { fr: 'Un besoin précis (organiser, cartographier, brancher un assistant)', en: 'A precise need (organise, map, plug in an assistant)' }, e: { fr: 'Par besoin', en: 'By need' }, h: 'besoins' },
-      { l: { fr: 'Un projet précis', en: 'A specific project' }, e: { fr: 'Le catalogue', en: 'The catalogue' }, h: 'projets' },
-      { l: { fr: 'Agents et moteurs de recherche', en: 'Agents and search engines' }, e: { fr: 'llms.txt et api/index.json', en: 'llms.txt and api/index.json' }, h: 'llms.txt', brut: true },
-    ],
   },
 
   // Chronologie commune (accueil : extrait ; parcours : tout). id = clé d'extrait.
