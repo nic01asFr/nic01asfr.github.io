@@ -26,6 +26,8 @@ node generate.mjs --reseau    # idem, en relisant ce que publie chaque vitrine
 | `data/projets.mjs` | Une fiche par dépôt : phrase courte, statut, licence, vitrine, relations documentées |
 | `data/site.mjs`, `data/recit.mjs` | Navigation, textes d'accueil, évolution |
 | `data/comprendre.mjs`, `data/mcp.mjs`, `data/passerelle.mjs`, `data/outils.mjs`, `data/besoins.mjs`, `data/widgets.mjs`, `data/details.mjs` | Contenu des pages thématiques |
+| `data/hub.css`, `ds/` | Feuille du hub sur le thème maison : `ds/maison.css` (variables de couleur claires et sombres, polices Figtree et Atkinson Hyperlegible, licence SIL OFL) est une copie à l'identique, jamais modifiée ici |
+| `data/og.png` | Image de partage commune (1200 x 630) |
 | `.github/workflows/build.yml` | Contrôle, construction et publication : à chaque changement et chaque jour |
 
 ## Pour les agents
@@ -42,7 +44,7 @@ Les règles de travail sur ce dépôt sont dans [AGENTS.md](AGENTS.md).
 
 ## Vérifier
 
-`node generate.mjs --check` applique les garde-fous sans rien écrire : données cohérentes, termes tenus hors du site public, titres et descriptions dans les longueurs utiles au référencement, un seul titre principal par page, liens entre langues. La construction échoue plutôt que de publier une page qui ne les respecte pas.
+`node generate.mjs --check` applique les garde-fous sans rien écrire : données cohérentes, termes tenus hors du site public, titres et descriptions dans les longueurs utiles au référencement, un seul titre principal par page, liens entre langues, et les planchers du thème (aucune couleur écrite en dur, texte d'au moins 14 px, pas d'emoji). La construction échoue plutôt que de publier une page qui ne les respecte pas.
 
 ## Publier
 

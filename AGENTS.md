@@ -20,6 +20,16 @@ Le dossier `out/` n'est jamais commité : le workflow le reconstruit.
 6. **Deux langues.** Chaque texte existe en français et en anglais, sous la même structure.
 7. **Termes tenus hors du site.** Le générateur en garde les empreintes et refuse la construction s'ils apparaissent. Une erreur « terme interdit » se corrige en retirant le terme, jamais en touchant aux empreintes.
 
+## Apparence
+
+Le hub suit le thème maison, clair ou sombre selon le réglage du système.
+
+- Couleurs : seulement les variables `--kit-*` de `ds/maison.css`, lues dans `data/hub.css`. Aucune couleur écrite en dur.
+- `ds/` est une copie à l'identique du thème (feuille, polices, vérificateur) : elle se remplace en entier, elle ne se retouche pas.
+- Planchers : texte d'au moins 14 px, cibles d'au moins 44 px, focus visible, jamais la couleur seule (un mot accompagne chaque état), pas d'emoji ni de flèche-caractère pour un lien sortant (icône au trait).
+- Étiquettes de technologie : logos monochromes ; `tech_seul` limite une fiche aux technologies au cœur du projet.
+- `node generate.mjs --check` applique ces planchers à tout ce qui est produit.
+
 ## Ajouter un projet
 
 Une fiche dans `data/projets.mjs` : `slug`, `nom`, `depot`, `statut` (`publie` ou `fork`), `axe` (sa famille), `licence`, `site` (sa vitrine), `court` (FR et EN, la phrase de la vitrine), `relations` documentées. `page: true` lui donne une page sur le hub. `masque: true` la garde hors du site.

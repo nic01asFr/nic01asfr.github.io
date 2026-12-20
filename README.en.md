@@ -26,6 +26,8 @@ node generate.mjs --reseau    # same, rereading what each showcase publishes
 | `data/projets.mjs` | One record per repository: short sentence, status, licence, showcase, documented relations |
 | `data/site.mjs`, `data/recit.mjs` | Navigation, home texts, evolution |
 | `data/comprendre.mjs`, `data/mcp.mjs`, `data/passerelle.mjs`, `data/outils.mjs`, `data/besoins.mjs`, `data/widgets.mjs`, `data/details.mjs` | Content of the thematic pages |
+| `data/hub.css`, `ds/` | The hub's stylesheet on the house theme: `ds/maison.css` (light and dark colour variables, Figtree and Atkinson Hyperlegible fonts, SIL OFL licence) is an identical copy, never edited here |
+| `data/og.png` | Shared preview image (1200 x 630) |
 | `.github/workflows/build.yml` | Check, build and publish: on every change and every day |
 
 ## For agents
@@ -42,7 +44,7 @@ The rules for working on this repository are in [AGENTS.md](AGENTS.md).
 
 ## Checking
 
-`node generate.mjs --check` applies the safeguards without writing anything: consistent data, terms kept off the public site, titles and descriptions within useful lengths for search, a single main heading per page, links between languages. The build fails rather than publish a page that breaks them.
+`node generate.mjs --check` applies the safeguards without writing anything: consistent data, terms kept off the public site, titles and descriptions within useful lengths for search, a single main heading per page, links between languages, and the theme's floors (no hard-coded colour, text of at least 14 px, no emoji). The build fails rather than publish a page that breaks them.
 
 ## Publishing
 

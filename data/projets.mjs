@@ -198,7 +198,7 @@ export const projets = [
 
   // ───────────────────────── GRIST ─────────────────────────
   {
-    slug: 'widgets-grist', partie_de: 'grist', famille: 'widgets', nom: 'Widgets-Grist', depot: 'nic01asFr/Widgets-Grist',
+    slug: 'widgets-grist', tech: ['grist'], tech_seul: true, partie_de: 'grist', famille: 'widgets', nom: 'Widgets-Grist', depot: 'nic01asFr/Widgets-Grist',
     statut: 'publie', axe: 'grist', licence: 'MIT', site: 'https://nic01asfr.github.io/Widgets-Grist/',
     maj: '2026-12-17', featured: true, page: true, ai_train: true, etoiles: 16,
     topics: ['grist', 'grist-widgets', 'widgets'],
@@ -235,7 +235,7 @@ export const projets = [
     relations: [],
   },
   {
-    slug: 'mcp-server-grist', partie_de: 'grist', famille: 'grist_mcp', nom: 'mcp-server-grist', depot: 'nic01asFr/mcp-server-grist',
+    slug: 'mcp-server-grist', tech: ['grist', 'mcp'], tech_seul: true, partie_de: 'grist', famille: 'grist_mcp', nom: 'mcp-server-grist', depot: 'nic01asFr/mcp-server-grist',
     statut: 'publie', axe: 'grist', licence: 'MIT', site: 'https://nic01asfr.github.io/mcp-server-grist/',
     maj: '2026-11-08', featured: false, page: true, ai_train: true, etoiles: 58,
     topics: ['grist', 'mcp', 'pypi'],
@@ -289,11 +289,11 @@ export const projets = [
 
   // ───────────────────────── CATALOGUE SEUL ─────────────────────────
   {
-    slug: 'qgisremotemcp', tech: ['qgis', 'mcp'], tech_seul: true, partie_de: 'atelier', famille: 'moteur', nom: 'QgisRemoteMCP', depot: 'nic01asFr/QgisRemoteMCP',
+    slug: 'qgisremotemcp', tech: ['sspcloud', 'qgis', 'mcp'], tech_seul: true, partie_de: 'atelier', famille: 'moteur', nom: 'QgisRemoteMCP', depot: 'nic01asFr/QgisRemoteMCP',
     statut: 'publie', axe: 'atelier', licence: 'MIT', site: 'https://nic01asfr.github.io/QgisRemoteMCP/',
     maj: '2026-12-19', featured: false, page: true, ai_train: true,
     topics: ['qgis', 'mcp', 'novnc', 'sig'],
-    court: { fr: 'QGIS Desktop en serveur MCP — interface complète via noVNC, scripts PyQGIS, environ 730 algorithmes Processing, plus de 30 jeux de données nationaux.', en: 'QGIS Desktop as an MCP Server — Full GUI via noVNC, PyQGIS scripting, ~730 Processing algorithms, smart data pipeline with 30+ French national datasets.' },
+    court: { fr: 'QGIS Desktop en serveur MCP : interface complète via noVNC, scripts PyQGIS, environ 730 algorithmes Processing, sources de données françaises.', en: 'QGIS Desktop as an MCP server: full interface over noVNC, PyQGIS scripting, about 730 Processing algorithms, French data sources.' },
     resume: {
       fr: "Serveur MCP qui expose une instance QGIS Desktop complète, dans Docker : un assistant IA charge des données, lance des analyses spatiales, produit des cartes et exporte les résultats, pendant que l’utilisateur suit la même instance dans son navigateur.",
       en: "MCP server that exposes a full QGIS Desktop instance running in Docker: an AI assistant loads data, runs spatial analyses, produces maps and exports the results, while the user follows the same instance in the browser.",
