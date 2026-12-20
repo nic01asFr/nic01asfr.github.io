@@ -37,7 +37,7 @@ node generate.mjs --reseau    # idem, en relisant ce que publie chaque vitrine
 | [llms.txt](https://nic01asfr.github.io/llms.txt), [llms-full.txt](https://nic01asfr.github.io/llms-full.txt) | Le hub en texte, en français ; versions anglaises sous `/en/` |
 | [api/index.json](https://nic01asfr.github.io/api/index.json) | Les fiches complètes des projets et des widgets |
 | [api/reseau.json](https://nic01asfr.github.io/api/reseau.json) | Ce que chaque vitrine lit pour se rattacher au hub : fiche, famille, relations documentées |
-| [reseau.js](https://nic01asfr.github.io/reseau.js) | Script commun inclus d'une ligne par chaque vitrine : bandeau vers le hub et la fiche, bloc « Dans le même ensemble », JSON-LD. Une ligne : `<script src="https://nic01asfr.github.io/reseau.js" data-projet="SLUG" defer></script>` |
+| [reseau.js](https://nic01asfr.github.io/reseau.js) | Script commun inclus d'une ligne par chaque vitrine : bloc « Dans le même ensemble », JSON-LD. Une ligne : `<script src="https://nic01asfr.github.io/reseau.js" data-projet="SLUG" defer></script>` |
 | [.well-known/ai-catalog.json](https://nic01asfr.github.io/.well-known/ai-catalog.json) | Le catalogue de ces fichiers, avec ceux que publient les vitrines |
 
 Les règles de travail sur ce dépôt sont dans [AGENTS.md](AGENTS.md).

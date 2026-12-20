@@ -74,6 +74,11 @@ ul.pts{padding-left:1.2em;margin:0;max-width:var(--lecture)}ul.pts li{margin:var
 footer{border-top:1px solid var(--line);padding:var(--espace-6) 0 64px;color:var(--dim);font-size:var(--fs-1);background:var(--panel)}
 footer p{max-width:var(--lecture);margin:0 0 var(--espace-3)}footer a{color:var(--fg)}
 
+/* Fiche : image principale de la vitrine à droite du titre */
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--espace-6);align-items:center}
+.hero-fig{margin:0}.hero-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--rayon-grand);box-shadow:0 12px 32px var(--kit-ombre)}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr}}
+
 /* Schémas des deux univers */
 .hero{position:relative}
 .stack{display:grid;gap:var(--espace-3)}

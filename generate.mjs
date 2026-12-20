@@ -533,9 +533,11 @@ function pageProjet(lang, p) {
   const sec = (id, h, inner) => `<section aria-labelledby="${id}"><div class="wrap"><h2 id="${id}">${esc(h)}</h2>${inner}</div></section>`;
   const ol = arr => `<ol class="steps">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
   const enBref = `<section aria-labelledby="bref"><div class="wrap"><h2 id="bref">${esc(u('en_bref'))}</h2><div class="note"><p style="margin:0 0 8px"><strong>${esc(p.nom)}</strong> — ${esc(p.resume[lang])}</p>${d?.pour_qui ? `<p style="margin:0"><strong>${esc(u('pour_qui'))}</strong> ${esc(d.pour_qui[lang])}</p>` : ''}</div></div></section>`;
-  const body = `<div class="hero"><div class="wrap">${parent ? `<a class="inpart" href="${pageHref(page, lang, parent.h)}">${esc(u('partie_de'))} <b>${esc(parent.n)}</b> →</a>` : ''}<p class="crumb"><a href="${pageHref(page, lang, 'projets/')}">${esc(u('retour'))}</a> / ${esc(p.nom)}</p>
+  const img = DECOUVERT[p.slug]?.image;
+  const fig = img ? `</div><figure class="hero-fig"><img src="${esc(img.src)}" alt="${esc(L(img.alt, lang) || '')}" decoding="async"></figure>` : '';
+  const body = `<div class="hero"><div class="wrap${img ? ' hero-g' : ''}">${img ? '<div>' : ''}${parent ? `<a class="inpart" href="${pageHref(page, lang, parent.h)}">${esc(u('partie_de'))} <b>${esc(parent.n)}</b> →</a>` : ''}<p class="crumb"><a href="${pageHref(page, lang, 'projets/')}">${esc(u('retour'))}</a> / ${esc(p.nom)}</p>
 <p class="eyebrow">${esc(L(p.famille ? SITE.familles[p.famille] : SITE.axes[p.axe], lang))}</p><h1>${titre('|' + p.nom)}</h1>${techBadges(techsProjet(p))}<p class="lead">${esc(p.resume[lang])}</p>
-<div class="btns"><a class="btn" href="https://github.com/${p.depot}">${esc(u('repo'))}${EXT}</a>${p.site ? `<a class="btn alt" href="${p.site}">${esc(u('site'))}${EXT}</a>` : ''}</div></div></div>` +
+<div class="btns"><a class="btn" href="https://github.com/${p.depot}">${esc(u('repo'))}${EXT}</a>${p.site ? `<a class="btn alt" href="${p.site}">${esc(u('site'))}${EXT}</a>` : ''}</div>${fig}</div></div>` +
     enBref +
     (d?.comment ? sec('comment', u('comment'), ol(d.comment[lang])) : '') +
     sec('pts', u('points'), `<ul class="pts">${p.points[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`) +
@@ -622,6 +624,8 @@ if (RESEAU) {
     const llmsT = await lire(p.site + 'llms.txt'); if (llmsT && !/<html/i.test(llmsT)) d.llms = p.site + 'llms.txt';
     const sm = await lire(p.site + 'sitemap.xml'); if (sm && /<(urlset|sitemapindex)/.test(sm)) d.sitemap = p.site + 'sitemap.xml';
     const cat = await lire(p.site + '.well-known/ai-catalog.json'); if (cat) { try { JSON.parse(cat); d.catalogue = p.site + '.well-known/ai-catalog.json'; } catch {} }
+    // Image principale de la vitrine (apercu.json, publié par le moteur des vitrines) : reprise en tête de la fiche.
+    const ap = await lire(p.site + 'apercu.json'); if (ap) { try { const j = JSON.parse(ap); if (j.image?.src?.startsWith(SITE.url + '/')) d.image = { src: j.image.src, alt: j.image.alt || {} }; } catch {} }
     DECOUVERT[p.slug] = d;
   }
 }
@@ -660,7 +664,7 @@ const refusEntrainement = tous.filter(p => p.ai_train === false && chemin(p.site
 ajouter('robots.txt', ['# Règles du domaine nic01asfr.github.io : le hub et chaque vitrine de projet.', '# Lecture et navigation ouvertes à tous ; les robots d\'entraînement suivent la règle de chaque dépôt.', '', 'User-agent: *', 'Allow: /', 'Content-Signal: search=yes, ai-input=yes', '',
   ...(refusEntrainement.length ? ROBOTS_ENTRAINEMENT.flatMap(ua => [`User-agent: ${ua}`, ...refusEntrainement.map(c => `Disallow: ${c}`), '']) : []),
   `Sitemap: ${SITE.url}/sitemap.xml`, ''].join('\n'));
-// Réseau : ce que chaque vitrine lit pour se rattacher au hub (bandeau, « Dans le même ensemble », JSON-LD).
+// Réseau : ce que chaque vitrine lit pour se rattacher au hub (« Dans le même ensemble », JSON-LD).
 ajouter('api/reseau.json', JSON.stringify({
   version: 1, hub: SITE.url + '/', donnees_au: DONNEES_AU,
   consigne: { fr: 'Chaque vitrine renvoie au hub et à sa fiche, cite ses relations documentées et les projets de sa famille sur le hub, présentés comme tels ; aucun autre rapprochement.', en: 'Each showcase links to the hub and to its record, cites its documented relations and the projects of its family on the hub, presented as such; no other connection.' },
@@ -672,7 +676,7 @@ ajouter('api/reseau.json', JSON.stringify({
     agents: DECOUVERT[p.slug] || {} })),
   widgets: WIDGETS.map(w => ({ id: w.id, nom: w.nom, vitrine: w.vitrine || null, fiche: { fr: abs('fr', `widgets/${w.id}/`), en: abs('en', `widgets/${w.id}/`) }, court: w.court, partie_de: 'widgets-grist' })),
 }, null, 2));
-// Script commun que chaque vitrine inclut d'une ligne (bandeau, « Dans le même ensemble », JSON-LD).
+// Script commun que chaque vitrine inclut d'une ligne (« Dans le même ensemble », JSON-LD).
 ajouter('reseau.js', fs.readFileSync(new URL('./data/reseau.client.js', import.meta.url), 'utf8'));
 ajouter('api/index.json', JSON.stringify({ nom: 'nic01asFr', url: SITE.url, donnees_au: DONNEES_AU, axes: SITE.axes, projets: projets.map(fichejson), widgets: WIDGETS.map(w => ({ id: w.id, nom: w.nom, url: SITE.url + '/widgets/' + w.id + '/', partie_de: 'widgets-grist', fonctions: w.fonctions.map(f => ({ fr: f.fr, en: f.en })) })) }, null, 2));
 for (const p of projets) ajouter(`api/projets/${p.slug}.json`, JSON.stringify(fichejson(p), null, 2));
