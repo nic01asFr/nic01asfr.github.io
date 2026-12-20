@@ -30,6 +30,14 @@ Le hub suit le thème maison, clair ou sombre selon le réglage du système.
 - Étiquettes de technologie : logos monochromes ; `tech_seul` limite une fiche aux technologies au cœur du projet.
 - `node generate.mjs --check` applique ces planchers à tout ce qui est produit.
 
+## Moteur commun des vitrines
+
+- `ds/vitrine.mjs` construit la vitrine d'un dépôt depuis son `site/vitrine.json` (FR et EN, ton impersonnel vérifié, chiffres relus dans le code, `llms.txt`, `sitemap.xml`, `apercu.json`).
+- `outils/installer-moteur.sh <dépôt>` copie le moteur dans `site/maison/` du dépôt, avec `site/generate.mjs` et ses tests ; relancer après toute évolution de `ds/`.
+- `outils/og.py <dossier site>` fabrique l'image de partage (1200 x 630).
+- `apercu.json` publié à la racine d'une vitrine donne l'image principale reprise en tête de la fiche du projet sur le hub.
+- Dépôts à générateur propre (GristCoder, mcp-server-grist, Widgets-Grist, Atelier) : mêmes règles, appliquées dans leur générateur ; Widgets-Grist garde une copie de `ds/` dans `published/maison/`.
+
 ## Ajouter un projet
 
 Une fiche dans `data/projets.mjs` : `slug`, `nom`, `depot`, `statut` (`publie` ou `fork`), `axe` (sa famille), `licence`, `site` (sa vitrine), `court` (FR et EN, la phrase de la vitrine), `relations` documentées. `page: true` lui donne une page sur le hub. `masque: true` la garde hors du site.
