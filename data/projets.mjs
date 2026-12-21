@@ -203,8 +203,8 @@ export const projets = [
     maj: '2026-12-17', featured: true, page: true, ai_train: true, etoiles: 16,
     topics: ['grist', 'grist-widgets', 'widgets'],
     court: {
-      fr: 'Des documents Grist qui deviennent des applications métier, sur mesure.',
-      en: 'Grist documents that become tailor-made business applications.',
+      fr: 'Des widgets pour exploiter les données d’un document Grist : planning, carte, formulaires, relevés de terrain.',
+      en: 'Widgets to work with the data of a Grist document: planning, maps, forms, field surveys.',
     },
     resume: {
       fr: 'Des documents Grist qui deviennent des applications métier, sur mesure.',
@@ -419,8 +419,8 @@ export const projets = [
     court: { fr: 'Extension QGIS expérimentale (preuve de concept) : créer des modèles de détection d’objets YOLO à partir d’annotations interactives ; un assistant (YOLO et SAM) propose des contours que l’utilisateur valide.', en: 'Experimental QGIS extension (proof of concept): build YOLO object-detection models from interactive annotations; an assistant (YOLO and SAM) suggests outlines that the user validates.' }, relations: [] },
   { slug: 'webdav-explorer', masque: true, nom: 'WebDAV-Explorer', depot: 'nic01asFr/WebDAV-Explorer', statut: 'publie', axe: 'sig', licence: 'GPL-3.0', site: null, maj: '2025-07-31', page: false,
     court: { fr: 'Extension QGIS pour explorer des serveurs WebDAV, Nextcloud ou ownCloud, charger des couches et des projets dans QGIS et y enregistrer les siens.', en: 'QGIS extension to browse WebDAV, Nextcloud or ownCloud servers, load layers and projects into QGIS and save projects back to it.' }, relations: [] },
-  { slug: 'grist-core', partie_de: 'grist', famille: 'grist_geo', nom: 'grist-core', depot: 'nic01asFr/grist-core', statut: 'fork', axe: 'grist', upstream: { nom: 'gristlabs/grist-core', url: 'https://github.com/gristlabs/grist-core' }, licence: 'Apache-2.0', site: null, maj: '2025-11-22', page: false,
-    court: { fr: 'Fork du dépôt officiel de Grist, avec des fonctions vectorielles et géospatiales ajoutées.', en: 'Fork of the official Grist repository, with vector and geospatial features added.' }, relations: [] },
+  { slug: 'grist-core', partie_de: 'grist', famille: 'grist_essai', nom: 'grist-core', depot: 'nic01asFr/grist-core', statut: 'fork', axe: 'grist', upstream: { nom: 'gristlabs/grist-core', url: 'https://github.com/gristlabs/grist-core' }, licence: 'Apache-2.0', site: null, maj: '2025-11-22', page: false,
+    court: { fr: 'Fork du dépôt officiel de Grist : un essai de fonctions vectorielles et géospatiales, pas utilisé en production. Aucun widget n’en a besoin.', en: 'Fork of the official Grist repository: a trial of vector and geospatial features, not used in production. No widget needs it.' }, relations: [] },
   { slug: 'chrome-devtools-mcp', partie_de: 'atelier', famille: 'mcp', nom: 'chrome-devtools-mcp', depot: 'nic01asFr/chrome-devtools-mcp', statut: 'fork', axe: 'atelier', upstream: { nom: 'ChromeDevTools/chrome-devtools-mcp', url: 'https://github.com/ChromeDevTools/chrome-devtools-mcp' }, licence: 'Apache-2.0', site: null, maj: '2026-09-21', page: false,
     court: { fr: 'Chrome DevTools pour agents de code.', en: 'Chrome DevTools for coding agents.' }, relations: [] },
   { slug: 'geocontext', nom: 'geocontext', depot: 'nic01asFr/geocontext', statut: 'fork', axe: 'sig', upstream: { nom: 'ignfab/geocontext', url: 'https://github.com/ignfab/geocontext' }, licence: 'MIT', site: 'https://nic01asfr.github.io/geocontext/docs/vitrine/', maj: '2026-10-26', page: false,

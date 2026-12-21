@@ -67,7 +67,7 @@ function verifier() {
   }
   for (const i of BESOINS.items) for (const s of (i.l || [])) if (!bySlug[s]) erreurs.push(`besoins : ${s} inconnu`);
   for (const k of ['ordre_services', 'ordre_bureaux']) for (const s of SITE.atelier[k]) if (!bySlug[s]) erreurs.push(`plateforme.${k} : ${s} inconnu`);
-  for (const s of [...SITE.grist.ordre, ...SITE.grist.autres]) if (!bySlug[s]) erreurs.push(`grist : ${s} inconnu`);
+  for (const s of SITE.grist.ordre) if (!bySlug[s]) erreurs.push(`grist : ${s} inconnu`);
   return erreurs;
 }
 const VERIF_GOOGLE = 'google460b7ca3407239f9.html';
@@ -229,8 +229,8 @@ function stackGrist(page, lang) {
   const g = SITE.grist; const base = pageHref(page, lang, 'grist/');
   const bl = [
     { id: 'widgets', t: L(g.s_widgets, lang), d: g.widgets.map(w => w.n).join(' · ') },
-    { id: 'mcp', t: lang === 'fr' ? 'Pilotage par agent' : 'Agent-driven', d: lang === 'fr' ? 'GristCoder, mcp-server-grist' : 'GristCoder, mcp-server-grist' },
-    { id: 'geo', t: lang === 'fr' ? 'Chaîne géo' : 'Geo toolchain', d: 'grist-core · qgis2grist · Atlas' },
+    { id: 'mcp', t: lang === 'fr' ? 'Avec un assistant' : 'With an assistant', d: lang === 'fr' ? 'GristCoder crée, mcp-server-grist manipule' : 'GristCoder creates, mcp-server-grist handles data' },
+    { id: 'terrain', t: lang === 'fr' ? 'Sur le terrain' : 'In the field', d: 'Atlas · Form Builder · qgis2grist' },
   ].map(b => `<a class="st-b" href="${base}#${b.id}"><b>${esc(b.t)}</b><span>${esc(b.d)}</span></a>`).join('');
   return `<div class="stack"><div class="st-o"><div class="st-h"><b>Grist</b><span>${lang === 'fr' ? 'Libre et souverain' : 'Open and sovereign'}</span></div><div class="st-g" style="grid-template-columns:1fr">${bl}</div></div></div>`;
 }
@@ -492,13 +492,12 @@ function pageGrist(lang) {
   const liste = ids => ids.map(s => carte(page, bySlug[s])).join('');
   const configs = c.configs.map(x => `<div class="row"><div class="k"><span class="num" style="font-size:2rem">${x.k}</span> ${esc(L(x.t, lang))}</div><div class="v">${esc(L(x.d, lang))}</div></div>`).join('');
   const body = hero(page, { ...c, eyebrow: SITE.axes.grist }) +
-    `<section aria-labelledby="trois"><div class="wrap"><h2 id="trois">${esc(L(c.s_trois, lang))}</h2><div class="grid">${liste(c.ordre)}</div></div></section>
+    `<section aria-labelledby="trois"><div class="wrap"><h2 id="trois">${esc(L(c.s_trois, lang))}</h2><p class="sub">${esc(L(c.s_trois_d, lang))}</p><div class="grid">${liste(c.ordre)}</div></div></section>
 <section aria-labelledby="widgets"><div class="wrap"><p class="kicker">Grist</p><h2 id="widgets">${esc(L(c.s_widgets, lang))}</h2><p class="sub">${esc(L(c.s_widgets_d, lang))}</p><div class="grid">${WIDGETS.map(w => `<a class="card" href="${pageHref(page, lang, 'widgets/' + w.id + '/')}"><h3>${esc(w.nom)}</h3><p>${esc(w.court[lang])}</p><div class="meta"><span class="tag">${esc(L(w.usage, lang))}</span>${techBadges(techsWidget(w))}<span class="tag acc">${w.fonctions.length} ${esc(lang === 'fr' ? (w.fonctions.length > 1 ? 'fonctions' : 'fonction') : (w.fonctions.length > 1 ? 'functions' : 'function'))}</span></div></a>`).join('')}</div></div></section>
 <section aria-labelledby="usages"><div class="wrap"><p class="kicker">Grist</p><h2 id="usages">${esc(L(c.s_usages, lang))}</h2><div class="cols">${c.usages.map(us => `<div class="card" id="${us.id}">${us.k ? `<p class="kicker">${esc(L(us.k, lang))}</p>` : ''}<h3>${esc(L(us.t, lang))}</h3><p>${esc(L(us.d, lang))}</p><ul class="pts">${us.pts[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="meta">${us.liens.map(sl => bySlug[sl].page ? `<a class="tag acc" href="${pageHref(page, lang, 'projets/' + sl + '/')}">${esc(bySlug[sl].nom)}</a>` : `<a class="tag" href="https://github.com/${bySlug[sl].depot}">${esc(bySlug[sl].nom)}${EXT}</a>`).join('')}</div></div>`).join('')}</div></div></section>
 <section aria-labelledby="chrono"><div class="wrap"><h2 id="chrono">${esc(L(c.s_chrono, lang))}</h2>${tl(c.chrono, lang)}</div></section>
 <section aria-labelledby="configs"><div class="wrap"><h2 id="configs">${esc(L(c.s_configs, lang))}</h2><div class="rows">${configs}</div><p class="note" style="margin-top:24px"><strong>${esc(L(c.s_piste, lang))}.</strong> ${esc(L(c.piste, lang))}</p></div></section>
-<section aria-labelledby="regles"><div class="wrap"><h2 id="regles">${esc(L(c.s_regles, lang))}</h2><ul class="pts">${c.regles.map(r => `<li>${esc(L(r, lang))}</li>`).join('')}</ul></div></section>
-<section aria-labelledby="aussi"><div class="wrap"><h2 id="aussi">${esc(L(c.s_autres, lang))}</h2><div class="grid">${liste(c.autres)}</div></div></section>` + faqHtml(c.faq, lang, L(SITE.ui.faq, lang));
+<section aria-labelledby="regles"><div class="wrap"><h2 id="regles">${esc(L(c.s_regles, lang))}</h2><ul class="pts">${c.regles.map(r => `<li>${esc(L(r, lang))}</li>`).join('')}</ul></div></section>` + faqHtml(c.faq, lang, L(SITE.ui.faq, lang));
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: L(c.titre, lang), description: L(c.desc, lang), url: abs(lang, page.path), inLanguage: lang, hasPart: c.ordre.map(s => ({ '@type': 'SoftwareApplication', name: bySlug[s].nom, url: abs(lang, 'projets/' + s + '/') })) }, ariane(page, lang, [{ n: 'nic01asFr', p: '' }, { n: 'Grist', p: page.path }]), faqLd(c.faq, lang)] };
   return { page, html: layout(page, { titre: L(c.titre, lang), desc: L(c.desc, lang), body, ld }) };
 }
