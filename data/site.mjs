@@ -296,13 +296,6 @@ export const SITE = {
       { k: 'D', t: { fr: 'Couplé à un serveur MCP', en: 'Coupled to an MCP server' }, d: { fr: 'Logique riche, secrets côté serveur ; un service à héberger.', en: 'Rich logic, secrets on the server; a service to host.' } },
       { k: 'E', t: { fr: 'Application installable (PWA, APK)', en: 'Installable app (PWA, APK)' }, d: { fr: 'En exploration.', en: 'Being explored.' } },
     ],
-    s_regles: { fr: 'Ce que ces projets ont appris', en: 'Lessons learned' },
-    regles: [
-      { fr: 'L’adresse d’un widget publié est un contrat : la déplacer le fait disparaître chez l’utilisateur, sans message d’erreur.', en: 'A published widget’s address is a contract: moving it makes it vanish for the user, with no error message.' },
-      { fr: 'Rien de ce qui se déduit du code ne se recopie : le générateur relit les outils et la version à chaque construction et échoue plutôt que d’afficher un zéro.', en: 'Nothing derivable from the code is copied by hand: the generator re-reads tools and version on every build and fails rather than showing a zero.' },
-      { fr: 'Une date affichée vient de l’historique git, pas de l’heure de génération.', en: 'A displayed date comes from git history, not from build time.' },
-      { fr: 'Un dépôt qui mélange trop de widgets se découpe en projets : c’est la raison du passage de grist-widgets à Widgets-Grist.', en: 'A repository that mixes too many widgets is split into projects: that is why grist-widgets gave way to Widgets-Grist.' },
-    ],
   },
 
 
