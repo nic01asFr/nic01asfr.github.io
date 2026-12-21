@@ -247,11 +247,13 @@ export const projets = [
     points: {
       fr: [
         'Publié sur PyPI : première version 0.1.0 en septembre 2025, version 0.2.2 en novembre 2026.',
+        'Le serveur MCP officiel de Grist Labs (annoncé en juin 2026) est disponible sur getgrist.com, avec une connexion OAuth. Celui-ci fonctionne sur toute instance Grist avec une clé API, y compris là où l’officiel n’est pas activé.',
         'Page de présentation générée depuis une fiche vitrine.json, en français et en anglais, avec llms.txt, plan du site et guide pour agents.',
         'Licence MIT.',
       ],
       en: [
         'Published on PyPI: first release 0.1.0 in September 2025, version 0.2.2 in November 2026.',
+        'Grist Labs’ official MCP server (announced in June 2026) is available on getgrist.com, with an OAuth sign-in. This one works on any Grist instance with an API key, including those where the official one is not enabled.',
         'Presentation page generated from a vitrine.json sheet, in French and English, with llms.txt, a sitemap and an agent guide.',
         'MIT licence.',
       ],
