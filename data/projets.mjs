@@ -7,7 +7,7 @@ export const DONNEES_AU = '2026-12-19';
 export const projets = [
   // ───────────────────────── PLATEFORME ─────────────────────────
   {
-    slug: 'atelier-sspcloud', famille: 'atelier', nom: 'atelier-sspcloud', depot: 'nic01asFr/atelier-sspcloud',
+    slug: 'atelier-sspcloud', famille: 'atelier', nom: 'atelier-sspcloud', depot: 'nic01asFr/atelier-sspcloud', coin: 'atelier',
     statut: 'publie', axe: 'atelier', licence: 'Apache-2.0', site: 'https://nic01asfr.github.io/atelier-sspcloud/',
     maj: '2026-12-17', featured: true, page: true, ai_train: true,
     topics: ['sspcloud', 'onyxia', 'mcp', 'claude-code', 'agents'],
