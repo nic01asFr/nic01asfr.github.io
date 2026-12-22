@@ -139,6 +139,8 @@ const abs = (lang, p) => SITE.url + '/' + (lang === 'en' ? 'en/' : '') + (p || '
 const CSS = fs.readFileSync(new URL('./data/hub.css', import.meta.url), 'utf8');
 // Marque : carré à quatre briques, trois bleues, le coin au rouge de la marque.
 const MARQUE = '<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="var(--marque-coin)"/><rect x="11" y="1" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="1" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="11" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)" opacity=".55"/></svg>';
+// La marque d'un service : la même, son coin à la couleur du service (jeton --coin-<service>).
+const marqueService = p => p.coin ? `<span class="marque-service" style="--coin-service:var(--coin-${p.coin})">${MARQUE}</span>` : '';
 // Lien sortant : icône au trait plutôt qu'un caractère flèche.
 const EXT = '<svg class="ext" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9"/></svg>';
 
@@ -212,7 +214,7 @@ function carte(page, p, { vignette = false } = {}) {
   const forkMark = p.statut === 'fork' ? `<span class="forkmark" role="img" title="${esc(forkTitre)}" aria-label="${esc(forkTitre)}"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg></span>` : '';
   const img = vignette ? DECOUVERT[p.slug]?.image : null;
   const vig = img ? `<img class="vig" src="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '';
-  const inner = `${vig}${forkMark}<h3>${esc(p.nom)}</h3><p>${esc(p.court[lang])}</p>${p.statut === 'fork' && p.upstream ? `<p class="forkde">${esc(L(SITE.ui.fork_de, lang))} ${p.page || !p.upstream.url ? `<b>${esc(p.upstream.nom)}</b>` : `<a href="${p.upstream.url}" rel="noopener"><b>${esc(p.upstream.nom)}</b></a>`}</p>` : ''}<div class="meta">${etatBadge(p, lang)}${tags}${techBadges(ks)}</div>`;
+  const inner = `${vig}${forkMark}<h3>${marqueService(p)}${esc(p.nom)}</h3><p>${esc(p.court[lang])}</p>${p.statut === 'fork' && p.upstream ? `<p class="forkde">${esc(L(SITE.ui.fork_de, lang))} ${p.page || !p.upstream.url ? `<b>${esc(p.upstream.nom)}</b>` : `<a href="${p.upstream.url}" rel="noopener"><b>${esc(p.upstream.nom)}</b></a>`}</p>` : ''}<div class="meta">${etatBadge(p, lang)}${tags}${techBadges(ks)}</div>`;
   if (p.page) return `<a class="card" href="${pageHref(page, lang, 'projets/' + p.slug + '/')}">${inner}</a>`;
   return `<div class="card">${inner}<p><a href="https://github.com/${p.depot}">${esc(u('repo'))}${EXT}</a></p></div>`;
 }
@@ -549,7 +551,7 @@ function pageProjet(lang, p) {
   const img = DECOUVERT[p.slug]?.image;
   const fig = img ? `</div><figure class="hero-fig"><img src="${esc(img.src)}" alt="${esc(L(img.alt, lang) || '')}" decoding="async"></figure>` : '';
   const body = `<div class="hero"><div class="wrap${img ? ' hero-g' : ''}">${img ? '<div>' : ''}${parent ? `<a class="inpart" href="${pageHref(page, lang, parent.h)}">${esc(u('partie_de'))} <b>${esc(parent.n)}</b> →</a>` : ''}<p class="crumb"><a href="${pageHref(page, lang, 'projets/')}">${esc(u('retour'))}</a> / ${esc(p.nom)}</p>
-<p class="eyebrow">${esc(L(p.famille ? SITE.familles[p.famille] : SITE.axes[p.axe], lang))}</p><h1>${titre('|' + p.nom)}</h1>${techBadges(techsProjet(p))}<p class="lead">${esc(p.resume[lang])}</p>
+<p class="eyebrow">${esc(L(p.famille ? SITE.familles[p.famille] : SITE.axes[p.axe], lang))}</p><h1>${marqueService(p)}${titre('|' + p.nom)}</h1>${techBadges(techsProjet(p))}<p class="lead">${esc(p.resume[lang])}</p>
 <div class="btns"><a class="btn" href="https://github.com/${p.depot}">${esc(u('repo'))}${EXT}</a>${p.site ? `<a class="btn alt" href="${p.site}">${esc(u('site'))}${EXT}</a>` : ''}</div>${fig}</div></div>` +
     enBref +
     (d?.comment ? sec('comment', u('comment'), ol(d.comment[lang])) : '') +
