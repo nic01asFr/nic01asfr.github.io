@@ -30,6 +30,10 @@ Le hub suit le thème maison, clair ou sombre selon le réglage du système.
 - Étiquettes de technologie : logos monochromes ; `tech_seul` limite une fiche aux technologies au cœur du projet.
 - `node generate.mjs --check` applique ces planchers à tout ce qui est produit.
 
+## Applications (`apps/`)
+
+Une application est construite dans son propre dépôt, puis posée ici en entier : ses fichiers ne se retouchent pas à la main. Elle existe en français (`apps/<nom>/`) et en anglais (`apps/en/<nom>/`), lit le thème servi sous `/ds/`, et passe les mêmes garde-fous que les pages du hub. Son chemin s'ajoute au plan du site dans `generate.mjs`.
+
 ## Moteur commun des vitrines
 
 - `ds/vitrine.mjs` construit la vitrine d'un dépôt depuis son `site/vitrine.json` (FR et EN, ton impersonnel vérifié, chiffres relus dans le code, `llms.txt`, `sitemap.xml`, `apercu.json`).

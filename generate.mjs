@@ -14,6 +14,7 @@ import { COMPRENDRE } from './data/comprendre.mjs';
 import { RECIT, THEMES } from './data/recit.mjs';
 import { WIDGETS } from './data/widgets.mjs';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { BESOINS } from './data/besoins.mjs';
 import { verifierTexte as verifierDS } from './ds/verifier.mjs';
 
@@ -70,6 +71,7 @@ function verifier() {
   for (const s of SITE.grist.ordre) if (!bySlug[s]) erreurs.push(`grist : ${s} inconnu`);
   return erreurs;
 }
+const APPS = new Set(); // fichiers servis depuis apps/
 const VERIF_GOOGLE = 'google460b7ca3407239f9.html';
 function auditSeo(f, c, erreurs) {
   if (!f.endsWith('.html') || f === '404.html' || f === VERIF_GOOGLE) return;
@@ -86,7 +88,7 @@ function verifierSortie(fichiers) {
   const erreurs = [];
   for (const [f, c] of fichiers) {
     auditSeo(f, c, erreurs);
-    if (/\.(html|txt|json|xml|md)$/.test(f)) { const e = termeInterdit(c, EMPREINTES.sortie); if (e) erreurs.push(`${f} : terme interdit (empreinte ${e})`); }
+    if (/\.(html|txt|json|xml|md)$/.test(f) || (APPS.has(f) && typeof c === 'string')) { const e = termeInterdit(c, EMPREINTES.sortie); if (e) erreurs.push(`${f} : terme interdit (empreinte ${e})`); }
     // Planchers du thème maison : aucune couleur en dur, texte >= 14 px, pas d'emoji, pas de boîte native.
     if (/\.(html|css|js)$/.test(f) && !f.startsWith('ds/')) for (const e of verifierDS(String(c), f)) erreurs.push(`${f}:${e.n} : ${e.regle} (${e.detail})`);
     if (f.endsWith('.html')) {
@@ -665,6 +667,15 @@ for (const lang of LANGS) {
   for (const p of projets.filter(q => q.page)) ajouter((lang === 'en' ? 'en/' : '') + `projets/${p.slug}/index.md`, markdownProjet(lang, p));
   ajouter(lang === 'fr' ? 'llms.txt' : 'en/llms.txt', llms(lang, false));
   ajouter(lang === 'fr' ? 'llms-full.txt' : 'en/llms-full.txt', llms(lang, true));
+}
+// Applications autonomes : construites dans leur dépôt, posées dans apps/ (FR) et apps/en/ (EN), servies telles quelles après les mêmes contrôles.
+for (const [chemin, maj] of [['geoocr/', '2026-12-23']]) for (const lang of LANGS) sitemap.push({ path: chemin, lang, lastmod: maj });
+{
+  const racine = new URL('./apps/', import.meta.url);
+  for (const e of fs.readdirSync(racine, { recursive: true, withFileTypes: true })) if (e.isFile()) {
+    const p = path.join(e.parentPath, e.name), rel = path.relative(fileURLToPath(racine), p).split(path.sep).join('/');
+    APPS.add(rel); ajouter(rel, fs.readFileSync(p, /\.(png|zip|woff2)$/.test(rel) ? undefined : 'utf8'));
+  }
 }
 const urls = [...new Set(sitemap.map(s => s.path))];
 ajouter('sitemap-hub.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +

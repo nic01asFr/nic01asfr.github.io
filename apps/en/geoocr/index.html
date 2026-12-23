@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-pack="maison">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoOCR: the places in a document, on a map</title>
+<meta name="description" content="GeoOCR reads a document in the browser and shows, page by page, the places it mentions on a map. The document is never sent.">
+<link rel="canonical" href="https://nic01asfr.github.io/en/geoocr/">
+<link rel="alternate" hreflang="fr" href="https://nic01asfr.github.io/geoocr/">
+<link rel="alternate" hreflang="en" href="https://nic01asfr.github.io/en/geoocr/">
+<link rel="alternate" hreflang="x-default" href="https://nic01asfr.github.io/geoocr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GeoOCR: the places in a document, on a map">
+<meta property="og:description" content="GeoOCR reads a document in the browser and shows, page by page, the places it mentions on a map. The document is never sent.">
+<meta property="og:url" content="https://nic01asfr.github.io/en/geoocr/">
+<meta property="og:image" content="https://nic01asfr.github.io/geoocr/apercu.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GeoOCR", "description": "GeoOCR reads a document in the browser and shows, page by page, the places it mentions on a map. The document is never sent.", "url": "https://nic01asfr.github.io/en/geoocr/", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Chrome, Edge", "isAccessibleForFree": true, "license": "https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12"}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../ds/maison.css">
+<link rel="stylesheet" href="../../geoocr/carte.css">
+<script type="module" src="../../geoocr/carte.js"></script>
+</head>
+<body>
+<a class="evitement" href="#volet">Skip to the document and its places</a>
+<header>
+  <strong class="nom">GeoOCR</strong>
+  <p id="titre"></p>
+  <nav id="site" aria-label="Site"><a href="../">All projects</a><a href="../../geoocr/" hreflang="fr" lang="fr">Français</a></nav>
+  <div id="outils" hidden>
+    <m-menu id="exporter" libelle="Export" variante="secondaire" aligne="droite">
+      <m-item valeur="lieux">Places (GeoJSON)</m-item>
+      <m-item valeur="faits">Facts and passages (JSON Lines)</m-item>
+      <m-item valeur="scene">Map scene (JSON)</m-item>
+    </m-menu>
+    <m-bouton id="autre" variante="secondaire">Read another document</m-bouton>
+  </div>
+</header>
+<main>
+  <section id="accueil" aria-labelledby="promesse">
+    <div id="colonne">
+      <div id="message"></div>
+      <h1 id="promesse">Read a document with its map in view</h1>
+      <p class="chapo">Every place mentioned is recognised in the text and shown on the map. As the pages turn, the map follows.</p>
+      <div id="depot">
+        <h2>Drop a document here</h2>
+        <p>PDF with text, or plain text (.txt, .md). GeoOCR reads documents written in French, about places in France.</p>
+        <div class="actions"><m-bouton id="choisir">Choose a file</m-bouton><m-bouton id="exemple" variante="secondaire">Try an example</m-bouton></div>
+        <input id="fichier" type="file" accept=".pdf,.txt,.md" hidden>
+      </div>
+      <div id="suivi" hidden>
+        <h2 id="suivi-nom"></h2>
+        <div id="etapes"></div>
+        <p class="note"><span id="chrono">0 s</span>. About a minute for a first document of a few pages, less for the next ones.</p>
+      </div>
+      <p class="note">The document stays in the browser: it is read on the computer and never sent. Some of the names it contains (road, place, organisation) are looked up in public services, such as IGN and the French company directory.</p>
+      <details class="note"><summary>Data sources and licences</summary>
+        <p>Places and shapes: IGN (BD TOPO, ADMIN EXPRESS), INSEE, DINUM (Base Adresse Nationale, API Géo, public services), PatriNat (OFB, MNHN) for nature areas, Sandre (OFB) for water, under Licence Ouverte 2.0. Transport: transport authorities, through transport.data.gouv.fr, under Licence Ouverte 2.0 or ODbL 1.0 depending on the network. Object classes: id-tagging-schema (OpenStreetMap), ISC licence. Data adapted by GeoOCR.</p>
+        <p>GeoOCR is distributed under the <a href="../../geoocr/LICENSE.txt">EUPL 1.2 licence</a>.</p>
+      </details>
+    </div>
+    <figure id="apercu">
+      <picture><source srcset="../../geoocr/apercu-sombre.png" media="(prefers-color-scheme: dark)"><img src="../../geoocr/apercu.png" width="1200" height="750" alt="On the left, a text with its places highlighted; on the right, the map of these places around Aubagne."></picture>
+      <figcaption class="note">The example, once read: a highlighted word lights up its place on the map, and the other way round.</figcaption>
+    </figure>
+  </section>
+  <section id="resultat" hidden>
+    <aside id="volet" tabindex="-1" aria-label="Document and places">
+      <div id="barre">
+        <m-segment id="vue" libelle="Panel view" options='[["document","Document"],["lieux","Places"]]' valeur="document"></m-segment>
+        <div id="tourner" role="group" aria-label="Document pages">
+          <m-bouton id="precedente" variante="secondaire" taille="petit"><span class="m-sr">Previous page</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></m-bouton>
+          <label id="numero"><span>Page</span><input id="aller" class="m-saisie" type="number" min="1" inputmode="numeric"><span id="total"></span></label>
+          <m-bouton id="suivante" variante="secondaire" taille="petit"><span class="m-sr">Next page</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></m-bouton>
+        </div>
+        <m-bascule id="double" libelle="Two pages"></m-bascule>
+      </div>
+      <div id="vue-document">
+        <div id="feuilles" tabindex="0" role="region" aria-label="Document, left and right arrows to change page"></div>
+        <section id="de-la-page" aria-labelledby="pages"><div class="ligne"><h2 id="pages" role="status"></h2><m-bascule id="suivre" libelle="Map follows the page" active></m-bascule></div><div id="etiquettes"></div></section>
+      </div>
+      <div id="vue-liste" hidden>
+        <p id="resume"></p>
+        <div id="illisibles"></div>
+        <div id="filtres">
+          <div id="zone-secteur"></div>
+          <m-champ id="cherche" type="search" libelle="Search for a place or a word in the passages"></m-champ>
+          <div id="familles" role="group" aria-label="Map colours and filter by type of place"></div>
+          <div class="ligne"><p id="compte" role="status"></p><m-bouton id="effacer" variante="discret" taille="petit" hidden>Show all</m-bouton></div>
+        </div>
+        <div id="liste"></div>
+      </div>
+      <div id="vue-fiche" hidden></div>
+    </aside>
+    <div id="separateur" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="volet" aria-label="Width of the document" aria-valuemin="30" aria-valuemax="75" aria-valuenow="54"></div>
+    <div id="carte"><iframe id="cadre" title="Map of the places in the document" allow="fullscreen"></iframe><div id="carte-message"></div></div>
+  </section>
+</main>
+</body>
+</html>
