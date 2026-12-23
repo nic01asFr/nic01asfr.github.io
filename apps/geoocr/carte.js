@@ -300,12 +300,13 @@ const COUCHES = [
 ];
 const couchesPresentes = () => COUCHES.filter((c) => lieux.some(c[3]));
 /* Un objet trace plus petit que PETIT pixels au zoom courant ne se voit plus : un repere le montre, et s'efface des que la forme se lit. */
-const PETIT = 18, PETIT_TERRITOIRE = 7, REPERE = 1e6;
+const PETIT = 18, PETIT_TERRITOIRE = 12, REPERE = 1e6;
 let zoomCarte = 6, reperes = "";
 function mesurer(l) {
   let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
   const pts = [], v = (x) => { if (typeof x[0] === "number") { pts.push(x); a = Math.min(a, x[0]); c = Math.max(c, x[0]); b = Math.min(b, x[1]); d = Math.max(d, x[1]); } else x.forEach(v); };
-  v(l.geometry.coordinates);
+  // une commune et ses iles lointaines : la partie principale seule dit si la forme se lit
+  const G = l.geometry; v(G.type === "MultiPolygon" ? G.coordinates.reduce((x, y) => (y[0].length > x[0].length ? y : x)) : G.coordinates);
   const m = [(a + c) / 2, (b + d) / 2], k = Math.cos(m[1] * Math.PI / 180), loin = (p) => ((p[0] - m[0]) * k) ** 2 + (p[1] - m[1]) ** 2;
   // sur le trace ou le contour, pas au milieu d'une courbe ; une surface compacte prend son milieu
   l.repere = l.forme === "polygon" ? m : pts.reduce((x, y) => (loin(y) < loin(x) ? y : x));
@@ -368,7 +369,8 @@ async function cadrer() {
   if (page) {
     // la page commande le cadre : ses lieux surs, sans les grands territoires s'il y a plus precis
     const P = lieux.filter((l) => page.has(l.id) && l.forme), S = P.filter((l) => l.sur), fins = S.filter((l) => l.groupe !== "territoire");
-    const c = fins.length ? fins : S.length ? S : P;
+    // une liste de communes se cadre sur ses communes, pas sur le seul lieu plus precis de la page
+    const c = fins.length * 3 >= S.filter((l) => l.type === "Commune").length && fins.length ? fins : S.length ? S : P;
     if (c.length) {
       if (c.length === 1 && c[0].forme === "point") await essayer(client.flyTo({ center: centre(c[0]), zoom: 13.5 }));
       else await essayer(client.fitTo(c.map((l) => l.id)));
@@ -395,6 +397,8 @@ async function appliquer(recadrer) {
   dessinerListe();
   if (!client) return;
   const R = surCarte(), tout = R.length === lieux.length;
+  // une bulle ouverte sur un lieu que la page ne montre plus se ferme
+  if (vue === "document" && choisi && !R.some((l) => l.id === choisi)) { choisi = null; lecteur.marquer(null); await essayer(client.select(null)); }
   await reperer(true);
   await Promise.all(couchesPresentes().filter((c) => c[0] !== "reperes").map(([id, , , garde]) => essayer(client.setFilter(`garde-${id}`, tout ? null : R.filter(garde).map((l) => l.cle)))));
   if (recadrer) await cadrer();
