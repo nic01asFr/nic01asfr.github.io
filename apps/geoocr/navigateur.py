@@ -119,6 +119,57 @@ def contours(nom):
     return _index[nom]
 
 
+# ------------------------------------------------------------------ traces demandes a l'IGN
+# prefixe d'identifiant -> couche BD TOPO des objets qui ont une forme (comme outils/acquerir_traces.py) ; un cap, un col ou
+# un lieu-dit n'a qu'un point dans la BD TOPO : il n'est pas demande
+COUCHES_TRACES = {
+    "PAIHABIT": "zone_d_habitation", "SURFACTI": "zone_d_activite_ou_d_interet", "COURDEAU": "cours_d_eau",
+    "EQ_RESEA": "equipement_de_transport", "SURFPARC": "parc_ou_reserve", "CONSLINE": "construction_lineaire",
+    "PLANDEAU": "plan_d_eau", "ITI_AUT_": "itineraire_autre", "CONSSURF": "construction_surfacique",
+    "ROUTNOMM": "route_numerotee_ou_nommee", "AERODROM": "aerodrome", "FORETPUB": "foret_publique",
+    "TRANCABL": "transport_par_cable", "VOIEFERR": "voie_ferree_nommee", "CIMETIER": "cimetiere"}
+LOT_OBJETS, LOT_VOIES, REQUETES_MAX = 40, 15, 60
+
+
+def _requete_wfs(couche, filtre, champs):
+    from urllib.parse import urlencode
+    return "https://data.geopf.fr/wfs/ows?" + urlencode({
+        "service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "BDTOPO_V3:" + couche, "outputFormat": "application/json",
+        "srsName": "EPSG:4326", "propertyName": champs + ",geometrie", "cql_filter": filtre})
+
+
+def traces_ign(cles):
+    """{cle: geometrie GeoJSON} des objets et des rues que l'index n'a pas ; une cle sans reponse garde son point."""
+    import shapely
+    from shapely.geometry import mapping, shape
+    objets, voies, demandes = collections.defaultdict(list), [], []
+    for c in sorted(cles):
+        if c.startswith("ign-bdtopo:objet:"):
+            i = c.split(":")[2]
+            if i[:8] in COUCHES_TRACES and i.isalnum() | ("_" in i): objets[COUCHES_TRACES[i[:8]]].append(i)
+        elif c.startswith("ban:voie:") and "|" in c: voies.append(c[len("ban:voie:"):].split("|", 1))
+    for couche, L in objets.items():
+        for i in range(0, len(L), LOT_OBJETS):
+            demandes.append(_requete_wfs(couche, "cleabs IN (" + ",".join(f"'{x}'" for x in L[i:i + LOT_OBJETS]) + ")", "cleabs"))
+    for i in range(0, len(voies), LOT_VOIES):
+        demandes.append(_requete_wfs("voie_nommee", " OR ".join("(insee_commune='{}' AND nom_voie_ban ILIKE '{}')".format(c, n.replace("'", "''"))
+                                                               for c, n in voies[i:i + LOT_VOIES]), "insee_commune,nom_voie_ban"))
+    if not demandes: return {}
+    t, trouves = time.time(), collections.defaultdict(list)
+    voulues = {(c, n.lower()): f"ban:voie:{c}|{n}" for c, n in voies}
+    reponses = run_sync(js.lireReponses(to_js(demandes[:REQUETES_MAX]))).to_py()
+    for r in reponses:
+        try: F = json.loads(r)["features"] if r else []
+        except ValueError: F = []           # le service rend une erreur en XML avec un code 200
+        for f in F:
+            p = f["properties"]
+            cle = "ign-bdtopo:objet:" + p["cleabs"] if "nom_voie_ban" not in p else voulues.get((p["insee_commune"], (p["nom_voie_ban"] or "").lower()))
+            if cle and f.get("geometry"): trouves[cle].append(shape(f["geometry"]))
+    MESURES["traces_ign"] = {"demandes": sum(map(len, objets.values())) + len(voies), "traces": len(trouves), "requetes": len(reponses),
+                             "sans_reponse": sum(r is None for r in reponses), "s": round(time.time() - t, 1)}
+    return {c: mapping(shapely.force_2d(G[0] if len(G) == 1 else shapely.union_all(G))) for c, G in trouves.items()}
+
+
 # ------------------------------------------------------------------ raccords du moteur
 def _table(colonnes, schema):
     import pyarrow as pa
@@ -226,8 +277,11 @@ def raccorder():
     X._epci_contours = lambda: gpd.GeoDataFrame({"code_siren": contours("epci").codes},
                                                 geometry=gpd.GeoSeries([None] * len(contours("epci").codes)), crs=2154)
 
+    acquis = {}
+
     class Traces:
         def get(self, cle, defaut=None):
+            if cle in acquis: return acquis[cle]
             r = seaux("traces").lignes([cle], "cle")
             return json.loads(r["geometrie"][0]) if r and r["geometrie"] else defaut
     X._lire_traces = lambda f: Traces()
@@ -236,7 +290,9 @@ def raccorder():
     def __init__(self, *a, **k):
         init(self, *a, **k)
         codes = set(pd.read_parquet(X.IDX / "c.geofacts.documents.parquet", columns=["code"]).code.astype(str))
-        seaux("traces").lire({"ign-bdtopo:objet:" + c.split(":")[0] for c in codes} | {"ban:" + c for c in codes})
+        cles = {"ign-bdtopo:objet:" + c.split(":")[0] for c in codes} | {"ban:" + c for c in codes}
+        connus = set((seaux("traces").lignes(cles, "cle") or {}).get("cle", []))
+        acquis.update(traces_ign(cles - connus - set(acquis)))
         for nom in ("communes", "epci"):
             C = contours(nom)
             C.lire([C.rang[c] for c in codes if c in C.rang])

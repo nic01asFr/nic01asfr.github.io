@@ -25,8 +25,8 @@ const GROUPES = {
   voie: ["Rues, routes et transports", "--m-cat-5"], eau: ["Eau", "--m-cat-1"],
   bati: ["Ouvrages et bâtiments", "--m-cat-6"], nature: ["Espaces naturels", "--m-cat-3"], autre: ["Autres lieux", "--m-cat-2"],
 };
-const FAMILLES = { commune: "territoire", epci: "territoire", dept: "territoire", region: "territoire", zone: "zone", route: "voie", voie_nommee: "voie",
-  arret_tc: "voie", ligne_tc: "voie", hydro: "eau", ouvrage: "bati", bati: "bati", zonage: "nature" };
+const FAMILLES = { commune: "territoire", epci: "territoire", dept: "territoire", region: "territoire", zone: "zone", route: "voie", pr: "voie", voie_nommee: "voie",
+  arret_tc: "voie", ligne_tc: "voie", aerodrome: "voie", hydro: "eau", masse_eau: "eau", ouvrage: "bati", bati: "bati", zonage: "nature" };
 const ROLES = [["etudie", "Territoire étudié", "Territoire étudié"], ["site", "Lieux du projet", "Lieu du projet"], ["mention", "Autres lieux cités", "Lieu cité"]];
 const role = (r) => (r === "territoire étudié" ? "etudie" : r === "site" ? "site" : "mention");
 const couleur = (g) => getComputedStyle(document.documentElement).getPropertyValue(GROUPES[g][1]).trim();
@@ -109,10 +109,11 @@ async function montrer(resultat, nomFichier, contenu) {
     .map((x) => ({ ...x, aire: etendue(x.f.geometry) })).sort((x, y) => (y.aire > x.aire) - (y.aire < x.aire))
     .map(({ forme, f }) => {
       const p = f.properties, ps = (passages.get(p.feature_id) || []).sort((a, b) => (a.page || 0) - (b.page || 0));
-      return { id: ++n, cle: p.feature_id, forme, geometry: f.geometry, nom: p.nom, type: p.type, groupe: FAMILLES[p.famille] || "autre", role: role(p.role),
+      return { id: ++n, cle: p.feature_id, forme, geometry: f.geometry, nom: p.nom, type: p.type, groupe: /:AERODROM/.test(p.identite) ? "voie" : FAMILLES[p.famille] || "autre", role: role(p.role),
         sur: p.statut !== "a_verifier" && p.statut !== "presomption_basse", identite: p.identite, approche: p.approche, relations: p.relations, passages: ps,
         index: nu([p.nom, p.type, ...ps.map((x) => x.texte)].join(" ")) };
     });
+  for (const l of lieux) if (l.forme) mesurer(l);
   secteurs = scenes.filter((s) => s.scene.secteur).map((s) => ({ idx: String(s.idx), titre: s.scene.title, cles: new Set(s.scene.layers.flatMap((l) => l.feature_ids)) }));
   $("titre").textContent = nomFichier; $("titre").setAttribute("role", "heading"); $("titre").setAttribute("aria-level", "1"); $("site").hidden = true;
   document.title = dit("{0} : lieux lus par GeoOCR", nomFichier);
@@ -213,7 +214,10 @@ async function choisir(id, versCarte) {
     lecteur.marquer(id);
     for (const b of $("etiquettes").querySelectorAll("[data-lieu]")) b.setAttribute("aria-pressed", String(Number(b.dataset.lieu) === id));
     if (l && !versCarte && !surPage().has(id)) { const p = l.passages.find((x) => x.page); if (p) await lecteur.aller(p.page); }
-    if (versCarte && client && (!l || l.forme)) await essayer(client.select(id));
+    if (versCarte && client && (!l || l.forme)) {
+      await essayer(client.select(id));
+      if (l && petits([l]).length) await essayer(client.fitTo([id]));      // reduit a un repere : la carte s'en approche
+    }
     dessinerListe(); return;
   }
   if (l) ouvrirFiche(l, versCarte); else fermerFiche();
@@ -250,7 +254,7 @@ let pagesVues = 0;
 lecteur.addEventListener("pages", () => { direPages(); clearTimeout(pagesVues); pagesVues = setTimeout(() => appliquer(suivre), 120); });
 let survol = 0;
 const survoler = (id) => {
-  clearTimeout(survol); survol = setTimeout(() => { if (client) essayer(client.highlight(id ? [id] : [])); }, id ? 40 : 120);
+  clearTimeout(survol); survol = setTimeout(() => { if (client) essayer(client.highlight(id ? [id, id + REPERE] : [])); }, id ? 40 : 120);
 };
 lecteur.addEventListener("survol", ({ detail: { id } }) => survoler(id));
 for (const [entre, sort] of [["pointerover", "pointerout"], ["focusin", "focusout"]]) {
@@ -292,20 +296,41 @@ const COUCHES = [
   ["zones", "Zones et bâtiments", "polygon", (l) => l.forme === "polygon" && l.groupe !== "territoire"],
   ["lignes", "Rues, routes et cours d'eau", "line", (l) => l.forme === "line"],
   ["points", "Lieux ponctuels", "point", (l) => l.forme === "point"],
+  ["reperes", "Repères des petits objets", "point", (l) => aReperer(l)],
 ];
 const couchesPresentes = () => COUCHES.filter((c) => lieux.some(c[3]));
+/* Un objet trace plus petit que PETIT pixels au zoom courant ne se voit plus : un repere le montre, et s'efface des que la forme se lit. */
+const PETIT = 18, PETIT_TERRITOIRE = 7, REPERE = 1e6;
+let zoomCarte = 6, reperes = "";
+function mesurer(l) {
+  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+  const pts = [], v = (x) => { if (typeof x[0] === "number") { pts.push(x); a = Math.min(a, x[0]); c = Math.max(c, x[0]); b = Math.min(b, x[1]); d = Math.max(d, x[1]); } else x.forEach(v); };
+  v(l.geometry.coordinates);
+  const m = [(a + c) / 2, (b + d) / 2], k = Math.cos(m[1] * Math.PI / 180), loin = (p) => ((p[0] - m[0]) * k) ** 2 + (p[1] - m[1]) ** 2;
+  // sur le trace ou le contour, pas au milieu d'une courbe ; une surface compacte prend son milieu
+  l.repere = l.forme === "polygon" ? m : pts.reduce((x, y) => (loin(y) < loin(x) ? y : x));
+  l.taille = Math.max(c - a, (d - b) / k);
+}
+const aReperer = (l) => (l.forme === "line" || l.forme === "polygon") && l.taille < 0.3;
+const petits = (L) => L.filter((l) => aReperer(l) && l.taille * 512 * 2 ** zoomCarte / 360 < (l.groupe === "territoire" ? PETIT_TERRITOIRE : PETIT)).map((l) => l.cle);
+async function reperer(force) {
+  if (!client || !lieux.some(aReperer)) return;
+  const v = petits(surCarte()), k = v.join();
+  if (!force && k === reperes) return;
+  reperes = k; await essayer(client.setFilter("garde-reperes", v));
+}
 function scene() {
   const donnees = {}, encre = getComputedStyle(document.documentElement).getPropertyValue("--kit-texte-2").trim(), accent = getComputedStyle(document.documentElement).getPropertyValue("--kit-accent").trim();
   const layers = couchesPresentes().map(([id, name, geometry_type, garde], order) => {
     const L = lieux.filter(garde);
-    donnees[id] = L.map((l) => ({ type: "Feature", id: l.id, geometry: l.geometry, properties: { cle: l.cle, nom: l.nom, type: l.type, groupe: l.groupe,
+    donnees[id] = L.map((l) => ({ type: "Feature", id: id === "reperes" ? l.id + REPERE : l.id, geometry: id === "reperes" ? { type: "Point", coordinates: l.repere } : l.geometry, properties: { cle: l.cle, nom: l.nom, type: l.type, groupe: l.groupe,
       role: dit(ROLES.find((r) => r[0] === l.role)[2]) + (l.sur ? "" : ` (${dit("à vérifier")})`), pages: [...new Set(l.passages.map((p) => p.page).filter(Boolean))].slice(0, 6).join(", ") } }));
     const G = Object.keys(GROUPES).filter((g) => L.some((l) => l.groupe === g));
     const declarative = id === "etudies" ? { kind: "single", color: accent, opacity: 0.08 }
       : id === "territoires" ? { kind: "single", color: couleur("territoire"), opacity: 0.14 }
         : { kind: "categorized", field: "groupe", opacity: 0.45, stops: G.map((g) => ({ value: g, label: dit(GROUPES[g][0]), color: couleur(g), opacity: geometry_type === "polygon" ? 0.45 : 1 })) };
     const visuel = id === "etudies" ? { contour: { couleur: accent, largeur: 2 } } : id === "territoires" ? { contour: { couleur: encre, largeur: 1 } }
-      : geometry_type === "polygon" ? { contour: { couleur: encre, largeur: 1 } } : geometry_type === "line" ? { largeur: 4 } : { type: "cercles", rayon: 7 };
+      : geometry_type === "polygon" ? { contour: { couleur: encre, largeur: 1 } } : geometry_type === "line" ? { largeur: 4 } : { type: "cercles", rayon: id === "reperes" ? 6 : 7 };
     return { id, name: dit(name), order, geometry_type, visible: true, cle: "cle", style: { declarative }, visuel,
       controls: [{ id: `garde-${id}`, field: "cle", type: "select" }],
       bulle: { titre: "{nom}", champs: [{ champ: "type", libelle: dit("Type") }, { champ: "role", libelle: dit("Rôle") }, { champ: "pages", libelle: dit("Pages") }], actions: [{ id: "passages", libelle: dit("Tous ses passages") }] } };
@@ -317,9 +342,11 @@ async function connecter() {
   const u = new URL(ATLAS);
   for (const [k, v] of [["bi", "1"], ["navbar", "false"], ["mode", "view"], ["hote", location.origin]]) u.searchParams.append(k, v);
   const c = creerClient({ delai: 30000, delaiConnexion: 60000, transport: transportFenetre({ fenetre: window, cadre: $("cadre"), origineComposant: u.origin }) });
-  c.on("select", (e) => choisir(e.featureId ?? null, false));
-  c.on("hover", (e) => lecteur.marquer(e.featureId ?? choisi));
-  c.on("action", (e) => { if (e.actionId === "passages") { changerVue("lieux"); choisir(e.featureId, false); } });
+  const lieu = (id) => (id == null ? null : Number(id) % REPERE);
+  c.on("select", (e) => choisir(lieu(e.featureId), false));
+  c.on("hover", (e) => lecteur.marquer(lieu(e.featureId) ?? choisi));
+  c.on("action", (e) => { if (e.actionId === "passages") { changerVue("lieux"); choisir(lieu(e.featureId), false); } });
+  c.on("camera", (e) => { if (Number.isFinite(e.zoom)) { zoomCarte = e.zoom; reperer(); } }, { origine: "tout" });      // aussi les cadrages demandes par la page
   $("cadre").src = u.href;
   await c.connecter();
   client = c;
@@ -368,7 +395,8 @@ async function appliquer(recadrer) {
   dessinerListe();
   if (!client) return;
   const R = surCarte(), tout = R.length === lieux.length;
-  await Promise.all(couchesPresentes().map(([id, , , garde]) => essayer(client.setFilter(`garde-${id}`, tout ? null : R.filter(garde).map((l) => l.cle)))));
+  await reperer(true);
+  await Promise.all(couchesPresentes().filter((c) => c[0] !== "reperes").map(([id, , , garde]) => essayer(client.setFilter(`garde-${id}`, tout ? null : R.filter(garde).map((l) => l.cle)))));
   if (recadrer) await cadrer();
 }
 
