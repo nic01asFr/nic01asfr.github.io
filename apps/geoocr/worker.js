@@ -40,6 +40,21 @@ self.lirePlages = async (plages) => {
   return sortie;
 };
 
+/* Reponses JSON d'un service, en texte, 6 requetes a la fois ; null pour celle qui n'aboutit pas. */
+self.lireReponses = async (adresses) => {
+  const sortie = new Array(adresses.length).fill(null);
+  let k = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (k < adresses.length) {
+      const i = k++;
+      for (let essai = 0; essai < 2 && sortie[i] === null; essai++) {
+        try { const r = await fetch(adresses[i], { signal: AbortSignal.timeout(20000) }); if (r.ok) sortie[i] = await r.text(); } catch (e) { /* second essai, puis null */ }
+      }
+    }
+  }));
+  return sortie;
+};
+
 /* Fichiers du registre que toute lecture demande : pris d'avance, en parallele, pendant que Python demarre. */
 const avance = new Map();
 const COMMUNS = /^index\/(c\.(communes_france|territoires_fr|grammaire_noms|lecture\.mots_courants|classes\.formes|grammaire_interrogee|cles_de_lecture|predicats_textuels|anti_lexique_prenoms|territoire_documents\.noms_courants)|dinum\.geoapi\.(departements|regions))\.parquet$|^index\/.*\.manifeste\.json$|^sources\/profil_|^cache\/zonages\/catalogue\/|^cache\/transport\/(jeux|epci_des_communes)\.json$/;
