@@ -27,6 +27,7 @@ node generate.mjs --reseau    # idem, en relisant ce que publie chaque vitrine
 | `data/site.mjs`, `data/recit.mjs` | Navigation, textes d'accueil, évolution |
 | `data/comprendre.mjs`, `data/mcp.mjs`, `data/passerelle.mjs`, `data/outils.mjs`, `data/besoins.mjs`, `data/widgets.mjs`, `data/details.mjs` | Contenu des pages thématiques |
 | `data/hub.css`, `ds/` | Feuille du hub sur le thème maison : `ds/maison.css` (variables de couleur claires et sombres, polices Figtree et Atkinson Hyperlegible, licence SIL OFL) est une copie à l'identique, jamais modifiée ici |
+| `apps/` | Applications autonomes (`geoocr/`, et `en/geoocr/` en anglais), construites dans leur dépôt et servies telles quelles après les mêmes contrôles |
 | `data/og.png` | Image de partage commune (1200 x 630) |
 | `.github/workflows/build.yml` | Contrôle, construction et publication : à chaque changement et chaque jour |
 
