@@ -40,6 +40,20 @@ def _sans_fils():
     cf.as_completed = lambda fs, timeout=None: iter(list(fs))
 
 
+def _simplifier_sans_risque():
+    """Remplace la simplification a topologie conservee de GEOS : compilee pour le navigateur, elle echoue au hasard sur des
+    contours sains (« orientationIndex encountered NaN/Inf ») et arrete tout le moteur. Simplification simple, puis remise en
+    validite ; une forme que la simplification viderait est gardee telle quelle."""
+    import shapely
+    from shapely.geometry.base import BaseGeometry
+
+    def simplify(self, tolerance, preserve_topology=True):
+        g = shapely.simplify(self, tolerance, preserve_topology=False)
+        if g.is_empty: return self
+        return g if g.is_valid else shapely.make_valid(g)
+    BaseGeometry.simplify = simplify
+
+
 # ------------------------------------------------------------------ index a distance
 def _octets(plages):
     """Contenu de plages [(debut, longueur)] du fichier d'index ; telechargees en parallele, voisines groupees (worker.js)."""
@@ -387,6 +401,7 @@ def demarrer(positions, paquets):
     import pyodide_http
     pyodide_http.patch_all()
     _sans_fils()
+    _simplifier_sans_risque()
     raccorder()
     _contours_departements()
     MESURES["raccord_s"] = round(time.time() - t, 1)
