@@ -92,7 +92,7 @@ main:has(#accueil:not([hidden])){overflow:auto}
 #aller{width:4rem;text-align:center;-moz-appearance:textfield;appearance:textfield}
 #aller::-webkit-inner-spin-button{display:none}
 #feuilles{flex:1;min-height:0;overflow:auto;padding:var(--espace-4);display:flex;gap:var(--espace-2);align-items:flex-start;background:var(--kit-surface-2)}
-.feuille.texte{flex:1;background:var(--kit-papier);padding:var(--espace-6);max-width:44rem;margin:0 auto;white-space:pre-wrap;font-size:var(--fs-3);line-height:1.7}
+.feuille.texte{flex:1;background:var(--kit-surface);color:var(--kit-texte);padding:var(--espace-6);max-width:44rem;margin:0 auto;white-space:pre-wrap;font-size:var(--fs-3);line-height:1.7}
 #de-la-page{flex:none;max-height:38%;overflow:auto;display:grid;gap:var(--espace-2);padding:var(--espace-3) var(--espace-4) var(--espace-4);border-top:1px solid var(--kit-bord)}
 #de-la-page h2{font-size:var(--fs-2);color:var(--kit-texte)}
 #etiquettes{display:grid;gap:var(--espace-2)}
@@ -120,3 +120,6 @@ main:has(#accueil:not([hidden])){overflow:auto}
   #carte{order:-1}
   #volet{border-right:0;border-top:1px solid var(--kit-bord)}
 }
+:root{--marque-principale:#3E5DE7;--marque-coin:#C83F49}
+header .nom{display:inline-flex;align-items:center;gap:var(--espace-2)}
+header .nom svg{flex:none}
