@@ -1,7 +1,7 @@
 /* Worker de l'essai : Pyodide, registre monte a la demande, lectures partielles de l'index. */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 importScripts(PYODIDE + "pyodide.js");
-let DEPOT = "https://minio.lab.sspcloud.fr/nic01asfr/diffusion/geoocr/donnees/";
+let DEPOT = "https://huggingface.co/datasets/nicO1asFr/GeoOCR/resolve/main/";
 const REG = "/registre";
 const compte = { registre: { requetes: 0, octets: 0, fichiers: [] }, index: { requetes: 0, octets: 0 } };
 let URL_INDEX = null, adresse = null, py = null;      // adresse : celle ou l'hebergeur redirige, gardee pour les lectures suivantes
